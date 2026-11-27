@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Robot Chronograf | Temporal OS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top center, #1e293b 0%, #0a0a0c 70%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .delicate-border {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #94a3b8, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .orbit {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="antialiased selection:bg-indigo-500 selection:text-white">
+
+    <!-- SEO / Announcement Banner -->
+    <div class="bg-emerald-900/20 border-b border-emerald-500/10 text-center py-2 px-4 relative z-[60]">
+        <p class="text-xs md:text-sm font-light tracking-wide text-emerald-100/70">
+            Built upon the <a href="https://openrgd.org" target="_blank" class="font-medium text-emerald-400 hover:text-emerald-300 underline underline-offset-4 decoration-emerald-500/30 transition-all">OpenRGD Standard</a>. 
+            Define your robot's morphology today at <a href="https://openrgd.org" target="_blank" class="font-medium text-white hover:text-emerald-300 transition-colors ml-1">openrgd.org &rarr;</a>
+        </p>
+    </div>
+
+    <!-- RGC Temporal Barcode + Hex + QR (JSON + CERT) -->
+    <section id="rgc-time-section" class="border-b border-white/5 bg-[#050509]">
+        <div class="max-w-6xl mx-auto px-3 md:px-6 py-6 md:py-8">
+            <div class="glass-panel rounded-2xl w-full px-4 py-4 md:px-6 md:py-5">
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3 mb-4">
+                    <div>
+                        <h2 class="text-sm font-semibold tracking-[0.2em] uppercase text-slate-400">
+                            RGC-16 Temporal Barcode
+                        </h2>
+                        <p class="text-[11px] md:text-xs text-slate-500 mt-1">
+                            Robot Galactic Clock Epoch:&nbsp;
+                            <span class="font-mono text-slate-300">
+                                2025-11-28T00:00:00Z (Global Robot Time)
+                            </span>
+                        </p>
+                    </div>
+                    <div class="text-[11px] text-slate-500 font-mono text-right">
+                        <span class="text-slate-400">Layout:</span>
+                        &nbsp;[CHR₃][CHR₂][CHR₁][CHR₀][KAI][AIO][RGC_HI][RGC_LO]<br>
+                        <span class="text-slate-600">
+                            JSON → <code>application/rgc+json; v=1</code><br>
+                            CERT → <code>https://robotchronograf.org/rgc/cert</code>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- BARCODE + DUE QR -->
+                <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+
+                <!-- BARCODE: sempre full width -->
+                <div class="w-full">
+                    <canvas
+                    id="rgc-barcode"
+                    width="1024"
+                    height="48"
+                    class="w-full h-10 md:h-12 border border-slate-800/80 rounded-md bg-slate-900">
+                    </canvas>
+                </div>
+
+                <!-- QR JSON + QR CERT -->
+                <div class="w-full flex justify-center lg:justify-end">
+                    <div class="flex flex-row gap-4 flex-wrap lg:flex-nowrap">
+
+                    <!-- QR per agenti / robot (JSON) -->
+                    <div class="flex flex-col items-center shrink-0">
+                        <div id="rgc-qr-json" class="min-w-[128px] min-h-[128px] flex items-center justify-center"></div>
+                        <p class="mt-2 text-[10px] text-slate-500 font-mono text-center max-w-[160px]">
+                        <span class="block uppercase tracking-[0.18em] text-slate-400">
+                            JSON · AGENT
+                        </span>
+                        <span class="block mt-1">
+                            Raw <code>rgc_time_snapshot</code> payload for robots &amp; agents.
+                        </span>
+                        </p>
+                    </div>
+
+                    <!-- QR per umani (URL attestato) -->
+                    <div class="flex flex-col items-center shrink-0">
+                        <div id="rgc-qr-cert" class="min-w-[128px] min-h-[128px] flex items-center justify-center"></div>
+                        <p class="mt-2 text-[10px] text-slate-500 font-mono text-center max-w-[160px]">
+                        <span class="block uppercase tracking-[0.18em] text-slate-400">
+                            CERT · HUMAN
+                        </span>
+                        <span class="block mt-1">
+                            Opens a signed time certificate page with a human-readable summary.
+                        </span>
+                        </p>
+                    </div>
+
+                    </div>
+                </div>
+                </div>
+
+                    <!-- QR JSON + QR CERT -->
+                    <div class="w-full md:w-auto flex justify-center md:justify-end py-4">
+                        <div class="flex flex-row gap-4">
+                            <!-- QR per agenti / robot (JSON) -->
+                            <div class="flex flex-col items-center">
+                                <div id="rgc-qr-json"></div>
+                                <p class="mt-2 text-[10px] text-slate-500 font-mono text-center max-w-[160px]">
+                                    <span class="block uppercase tracking-[0.18em] text-slate-400">
+                                        JSON · AGENT
+                                    </span>
+                                    <span class="block mt-1">
+                                        Raw <code>rgc_time_snapshot</code> payload for robots & agents.
+                                    </span>
+                                </p>
+                            </div>
+
+                            <!-- QR per umani (URL attestato) -->
+                            <div class="flex flex-col items-center">
+                                <div id="rgc-qr-cert"></div>
+                                <p class="mt-2 text-[10px] text-slate-500 font-mono text-center max-w-[160px]">
+                                    <span class="block uppercase tracking-[0.18em] text-slate-400">
+                                        CERT · HUMAN
+                                    </span>
+                                    <span class="block mt-1">
+                                        Opens a signed time certificate page with a human-readable summary.
+                                    </span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HEX VIEWER -->
+                <div class="mt-2 space-y-1">
+                    <pre id="rgc-hex-main" class="font-mono text-xs md:text-sm text-slate-200"></pre>
+                    <pre id="rgc-hex-detail" class="font-mono text-[11px] md:text-xs text-slate-500"></pre>
+                </div>
+
+                <!-- Scan Format Explainer -->
+                <div class="mt-4 grid md:grid-cols-2 gap-4 border-t border-white/5 pt-4">
+                    <div class="text-[11px] text-slate-400">
+                        <p class="font-semibold uppercase tracking-widest text-[10px] text-slate-500 mb-1">
+                            JSON Layer (v1)
+                        </p>
+                        <p class="leading-relaxed">
+                            The JSON QR exposes a <code>rgc_time_snapshot</code> object with
+                            <code>human</code>, <code>machine</code> and <code>signature</code> blocks:
+                        </p>
+                        <pre class="mt-2 bg-black/40 rounded p-2 font-mono text-[10px] text-slate-300 overflow-x-auto">
+{
+"v": 1,
+"type": "rgc_time_snapshot",
+"human": {...},
+"machine": {...}
+}</pre>
+                    </div>
+                    <div class="text-[11px] text-slate-400">
+                        <p class="font-semibold uppercase tracking-widest text-[10px] text-slate-500 mb-1">
+                            Certificate Layer & Signature
+                        </p>
+                        <p class="leading-relaxed">
+                            The certificate QR points to an HTTP endpoint that can render a human-friendly
+                            time certificate and verify future post-quantum signatures.
+                        </p>
+                        <ul class="mt-2 space-y-1 list-disc list-inside text-[11px] text-slate-400">
+                            <li>Stable URL format: <code>/rgc/cert?v=1&amp;chr=...&amp;kai=...&amp;aio=...</code></li>
+                            <li>Server can recompute and check <code>signature.ok</code></li>
+                            <li>Ideal for phones, dashboards and logs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 w-full z-50 transition-all duration-300 p-6" id="navbar">
+        <div class="max-w-6xl mx-auto flex justify-between items-center glass-panel rounded-full px-6 py-3 shadow-lg shadow-black/20">
+            <div class="flex items-center gap-4">
+                <div class="text-lg font-light tracking-widest uppercase">
+                    RGC <span class="text-xs opacity-50 ml-1">2025</span>
+                </div>
+                <div class="h-4 w-px bg-white/10 hidden md:block"></div>
+                <a href="https://github.com/RobotChronograf/chronograf-spec" target="_blank" class="hidden md:flex items-center gap-2 text-xs text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="github" class="w-4 h-4"></i>
+                    <span>Specs</span>
+                </a>
+            </div>
+            
+            <div class="hidden md:flex gap-8 text-sm font-light tracking-wide opacity-80">
+                <a href="#ontology" class="hover:text-indigo-400 transition-colors">Ontology</a>
+                <a href="#architecture" class="hover:text-indigo-400 transition-colors">Architecture</a>
+                <a href="#roadmap" class="hover:text-indigo-400 transition-colors">Roadmap</a>
+            </div>
+            <a href="#contact" class="text-xs border border-white/20 px-4 py-2 rounded-full hover:bg-white hover:text-black transition-all">Request Access</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-[85vh] flex flex-col justify-center items-center relative bg-gradient-radial -mt-20">
+        <div class="absolute w-[600px] h-[600px] border border-white/5 rounded-full orbit"></div>
+        <div class="absolute w-[400px] h-[400px] border border-white/5 rounded-full orbit" style="animation-direction: reverse; animation-duration: 30s;"></div>
+
+        <div class="text-center z-10 px-4 max-w-4xl mx-auto">
+            <div class="inline-block mb-4 px-3 py-1 border border-indigo-500/30 rounded-full bg-indigo-500/10 text-indigo-300 text-xs tracking-widest uppercase fade-in-up">
+                Patent Pending 2025
+            </div>
+            <h1 class="text-5xl md:text-7xl font-medium mb-2 leading-tight fade-in-up delay-100">
+                Robot <span class="serif italic text-gradient">Chronograf</span>
+            </h1>
+            <p class="text-xs md:text-sm text-slate-500 font-mono mb-3 fade-in-up delay-150">
+                RGC — <span class="text-slate-200">Robot Galactic Clock</span>: a shared temporal reference for embodied agents.
+            </p>
+            <p class="text-lg md:text-xl text-slate-400 font-light tracking-wide mb-12 fade-in-up delay-200 max-w-2xl mx-auto">
+                A Unified Temporal Encoding, Synchronization, and Topology System for Embodied Intelligent Agents.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-6 justify-center items-center fade-in-up delay-300">
+                <div class="flex items-center gap-3 text-sm text-slate-500">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                    <span>RGC-16 Core Word</span>
+                </div>
+                <div class="w-px h-4 bg-slate-800 hidden md:block"></div>
+                <div class="flex items-center gap-3 text-sm text-slate-500">
+                    <i data-lucide="network" class="w-4 h-4"></i>
+                    <span>OpenRGD Compatible</span>
+                </div>
+                <div class="w-px h-4 bg-slate-800 hidden md:block"></div>
+                <div class="flex items-center gap-3 text-sm text-slate-500">
+                    <i data-lucide="globe" class="w-4 h-4"></i>
+                    <span>Pan-Galactic Ready</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 animate-bounce opacity-50">
+            <i data-lucide="chevron-down" class="w-6 h-6"></i>
+        </div>
+    </section>
+
+    <!-- The Problem (Abstract) -->
+    <section class="py-24 px-6 border-b border-white/5 bg-[#0a0a0c]">
+        <div class="max-w-3xl mx-auto text-center">
+            <h2 class="text-3xl font-light mb-8 serif">The Temporal Fragmentation</h2>
+            <p class="text-slate-400 font-light leading-relaxed text-lg mb-8">
+                Current robotic systems rely on disjointed time references: motor loops in milliseconds, planning in seconds, social interactions in rhythms. 
+                <span class="text-indigo-200">The Robot Galactic Clock (RGC)</span> unifies these into a single coherent representation, allowing Embodied AI to perceive, compute, and act across multiple forms of time simultaneously.
+            </p>
+            <div class="flex justify-center gap-4">
+                <span class="px-4 py-2 bg-white/5 rounded text-xs text-slate-500">Inventor: Pasquale Ranieri</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 4 Layers (Ontology) -->
+    <section id="ontology" class="py-24 px-6 bg-[#0c0c0f]">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-16">
+                <h2 class="text-4xl serif mb-4">The Four Layers</h2>
+                <div class="h-0.5 w-16 bg-indigo-500/50"></div>
+                <p class="mt-4 text-slate-400 font-light">The RGC Multi-Layer Temporal Architecture.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-panel p-8 rounded-xl hover:bg-white/5 transition-all group">
+                    <div class="text-indigo-400 mb-4 opacity-70 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="activity" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl serif mb-2">Chronos</h3>
+                    <p class="text-xs uppercase tracking-widest text-slate-500 mb-4">Physical Time</p>
+                    <p class="text-sm text-slate-400 leading-relaxed font-light">
+                        The real-time heartbeat. Defines motor loops, monotonic clocks, physics ticks, and the evolution cycle of the hardware.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl hover:bg-white/5 transition-all group">
+                    <div class="text-purple-400 mb-4 opacity-70 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="brain-circuit" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl serif mb-2">Kairos</h3>
+                    <p class="text-xs uppercase tracking-widest text-slate-500 mb-4">Cognitive Time</p>
+                    <p class="text-sm text-slate-400 leading-relaxed font-light">
+                        Subjective experience. Enables time dilation during emergencies, predictive horizons, and oneiric replay modes.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl hover:bg-white/5 transition-all group">
+                    <div class="text-emerald-400 mb-4 opacity-70 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl serif mb-2">Aion</h3>
+                    <p class="text-xs uppercase tracking-widest text-slate-500 mb-4">Social Time</p>
+                    <p class="text-sm text-slate-400 leading-relaxed font-light">
+                        Distributed interaction. Manages turn-taking latency, swarm consensus, and causal ordering across networks.
+                    </p>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl hover:bg-white/5 transition-all group">
+                    <div class="text-cyan-400 mb-4 opacity-70 group-hover:opacity-100 transition-opacity">
+                        <i data-lucide="atom" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl serif mb-2">Metachronos</h3>
+                    <p class="text-xs uppercase tracking-widest text-slate-500 mb-4">Exotic Time</p>
+                    <p class="text-sm text-slate-400 leading-relaxed font-light">
+                        Quantum modes. Imaginary time evolution, closed-timelike-curve simulations, and superposed futures.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section id="architecture" class="py-24 px-6 border-y border-white/5 bg-[#0a0a0c]">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row gap-16">
+            <div class="md:w-1/2">
+                <h2 class="text-3xl serif mb-8">Technical Architecture</h2>
+                
+                <div class="space-y-8">
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+                            <span class="font-mono text-sm">16b</span>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg">RGC-16 Encoding</h4>
+                            <p class="text-slate-400 text-sm font-light mt-1">
+                                A 16-bit temporal word for the Robot Galactic Clock, encoded as (0xL F PP) for compact hardware mapping and binary logging.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+                            <i data-lucide="code-xml" class="w-5 h-5 opacity-70"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg">RGC Scan Protocol (v1)</h4>
+                            <p class="text-slate-400 text-sm font-light mt-1">
+                                QR scans return a structured JSON payload (<code>application/rgc+json</code>) with
+                                <code>human</code>, <code>machine</code> and <code>signature</code> blocks, ready for agents, robots and logging systems.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+                            <i data-lucide="git-branch" class="w-5 h-5 opacity-70"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg">Temporal Topology Graph (TTG)</h4>
+                            <p class="text-slate-400 text-sm font-light mt-1">
+                                A directed acyclic graph defining causal flows, dependencies, and safety breakers between layers.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <div class="w-12 h-12 rounded-full bg-white/5 flex items-center justify-center shrink-0 border border-white/10">
+                            <i data-lucide="shield-check" class="w-5 h-5 opacity-70"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-lg">Integrity Manifest (TIM)</h4>
+                            <p class="text-slate-400 text-sm font-light mt-1">
+                                Cryptographically signed manifest ensuring all temporal definitions are tamper-proof.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:w-1/2 glass-panel rounded-xl p-8 font-mono text-xs text-slate-400 flex flex-col justify-center">
+                <div class="mb-4 text-slate-600">// Runtime Channel Monitor</div>
+                <div class="space-y-2">
+                    <div class="flex justify-between border-b border-white/5 pb-1">
+                        <span>0x10 01 <span class="text-indigo-400">CHR_CORE</span></span>
+                        <span class="text-green-500">SYNC</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-1">
+                        <span>0x31 05 <span class="text-purple-400">KAI_PREDICT</span></span>
+                        <span class="text-yellow-500">COMPUTING (+12ms)</span>
+                    </div>
+                    <div class="flex justify-between border-b border-white/5 pb-1">
+                        <span>0xF0 00 <span class="text-cyan-400">PAN_TIME</span></span>
+                        <span class="text-slate-600">IDLE</span>
+                    </div>
+                    <div class="flex justify-between pb-1 opacity-50">
+                        <span>0xFB 00 <span class="text-red-900">ESCHATON</span></span>
+                        <span>LOCKED</span>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-dashed border-white/10 text-center">
+                    System querying Chronograf Loop...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LICENSING & STRATEGY SECTION -->
+    <section class="py-24 px-6 bg-[#08080a] border-b border-white/5">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl serif mb-4">Strategic Licensing Model</h2>
+                <p class="text-slate-400 font-light max-w-2xl mx-auto">
+                    We believe in open innovation. The definition is open, and the engine is free for creators, 
+                    while ensuring sustainability through commercial OEM partnerships.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-emerald-500 flex flex-col relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="globe" class="w-24 h-24 text-emerald-500"></i>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="text-emerald-400 text-xs font-bold tracking-widest uppercase mb-2">The Standard</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">OpenRGD</h3>
+                        <p class="text-slate-500 text-sm">Robot Global Definition</p>
+                    </div>
+
+                    <p class="text-slate-400 font-light mb-6 flex-grow">
+                        A universal, open-source format to define robotic morphology and spatial constraints. Designed to be the HTML of robotics.
+                    </p>
+
+                    <div class="mb-8">
+                        <a href="https://openrgd.org" target="_blank" class="inline-flex items-center gap-2 text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 px-4 py-2 rounded hover:bg-emerald-500/20 transition-all group-hover:border-emerald-500/50">
+                            <span>Visit openrgd.org</span>
+                            <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-auto space-y-4">
+                        <div class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+                            <span>MIT License (Open Source)</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Free for Commercial Use</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-slate-300">
+                            <i data-lucide="check-circle" class="w-4 h-4 text-emerald-500"></i>
+                            <span>Community Driven</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel p-8 rounded-xl border-t-4 border-indigo-500 flex flex-col relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                        <i data-lucide="lock" class="w-24 h-24 text-indigo-500"></i>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="text-indigo-400 text-xs font-bold tracking-widest uppercase mb-2">The Product</div>
+                        <h3 class="text-2xl font-serif text-white mb-2">Robot Chronograf</h3>
+                        <p class="text-slate-500 text-sm">Temporal Operating System</p>
+                    </div>
+
+                    <p class="text-slate-400 font-light mb-8 flex-grow">
+                        The proprietary runtime engine. Released under a Polyform license to guarantee access for research and personal use.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <a href="https://github.com/RobotChronograf/chronograf-spec" target="_blank" class="inline-flex items-center gap-2 text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 px-4 py-2 rounded hover:bg-indigo-500/20 transition-all group-hover:border-indigo-500/50">
+                            <i data-lucide="github" class="w-3 h-3"></i>
+                            <span>View Specs on GitHub</span>
+                        </a>
+                    </div>
+
+                    <div class="mt-auto space-y-4">
+                        <div class="flex items-center gap-3 text-sm text-white font-medium bg-indigo-500/10 p-2 rounded border border-indigo-500/30">
+                            <i data-lucide="scale" class="w-4 h-4 text-indigo-400"></i>
+                            <span>Polyform Noncommercial 1.0.0</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-slate-300 pl-2">
+                            <i data-lucide="shield" class="w-4 h-4 text-indigo-500"></i>
+                            <span>Patent Protected Architecture</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm text-slate-300 pl-2">
+                            <i data-lucide="briefcase" class="w-4 h-4 text-indigo-500"></i>
+                            <span>Paid Licensing for Commercial Use</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap / Implementation -->
+    <section id="roadmap" class="py-24 px-6 bg-slate-950">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl serif">Project Status</h2>
+                <p class="text-slate-500 font-light mt-2">From Core Definition to Distributed API</p>
+            </div>
+
+            <div class="relative border-l border-white/10 ml-6 space-y-12">
+                <div class="relative pl-12">
+                    <div class="absolute -left-1.5 top-2 w-3 h-3 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+                    <div class="glass-panel p-6 rounded-lg border-l-4 border-indigo-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-medium text-white">
+                                <a href="https://openrgd.org" target="_blank" class="hover:text-indigo-300 transition-colors">OpenRGD Integration</a>
+                            </h3>
+                            <span class="px-2 py-1 bg-emerald-500/20 text-emerald-300 text-[10px] uppercase tracking-wider rounded">Open Standard</span>
+                        </div>
+                        <p class="text-slate-400 font-light text-sm mb-4">
+                            The structural foundation. We have successfully implemented the parsing of the <a href="https://openrgd.org" target="_blank" class="text-indigo-400 hover:underline decoration-indigo-500/30">Robot Global Definition</a> format.
+                        </p>
+                        <ul class="text-xs text-slate-500 font-mono space-y-1">
+                            <li>✓ Core Ontology Mapping</li>
+                            <li>✓ Structural Binding</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="relative pl-12">
+                    <div class="absolute -left-1.5 top-2 w-3 h-3 bg-indigo-500 rounded-full shadow-[0_0_10px_rgba(99,102,241,0.5)]"></div>
+                    <div class="glass-panel p-6 rounded-lg border-l-4 border-indigo-500">
+                        <div class="flex justify-between items-start mb-2">
+                            <h3 class="text-xl font-medium text-slate-200">RGC External API</h3>
+                            <span class="px-2 py-1 bg-indigo-500/10 text-indigo-300 text-[10px] uppercase tracking-wider rounded">Proprietary Module</span>
+                        </div>
+                        <p class="text-slate-400 font-light text-sm">
+                            Upcoming functionality to expose the Robot Galactic Clock and Chronograf via REST and gRPC endpoints. This module is part of the licensed Chronograf Commercial Suite.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="relative pl-12">
+                    <div class="absolute -left-1.5 top-2 w-3 h-3 bg-slate-800 rounded-full"></div>
+                    <div class="glass-panel p-6 rounded-lg border-l-4 border-slate-800 opacity-50">
+                        <h3 class="text-lg font-medium text-slate-400">PAN-Galactic Extension</h3>
+                        <p class="text-slate-500 font-light text-sm mt-1">
+                            Long-term research for interplanetary fleet synchronization.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5 text-center text-slate-600 font-light text-sm bg-[#050507] px-6">
+        <div class="max-w-4xl mx-auto space-y-6">
+            <p class="text-slate-400">© 2025 Robot Chronograf Project.</p>
+            <div class="h-px w-12 bg-white/10 mx-auto"></div>
+            
+            <div class="text-xs leading-relaxed max-w-2xl mx-auto bg-white/5 p-6 rounded border border-white/5 text-slate-400 text-left font-mono">
+                <p class="mb-2 uppercase tracking-widest text-[10px] text-indigo-400">License Information</p>
+                <p class="mb-4">
+                    "Robot Chronograf", "RGC", and the Multi-Layer Temporal Architecture are released under the 
+                    <strong class="text-white">Polyform Noncommercial License 1.0.0</strong>.
+                </p>
+                <p class="mb-4">
+                    You may use this software for noncommercial purposes only.<br>
+                    For commercial use, a separate agreement with the copyright holder is required.
+                </p>
+                <p class="text-slate-500 border-t border-white/10 pt-4 mt-4">
+                    Copyright (c) 2025, Pasquale Ranieri.<br>
+                    Contact: <a href="mailto:info@robotchronograf.org" class="text-indigo-400 hover:underline">info@robotchronograf.org</a>
+                </p>
+            </div>
+            
+            <p class="text-[10px] text-slate-600">
+                <strong><a href="https://openrgd.org" target="_blank" class="hover:text-emerald-500 transition-colors">OpenRGD</a></strong> is a separate entity released under the MIT License.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.add('py-6');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+
+    <!-- QR library first -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <!-- RGC time + barcode + QR logic -->
+    <script src="/js/rgc-time.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,3 @@
+# Preserve recovered source bytes and line endings until the migration refactor.
+/index.html -text
+/js/rgc-time.js -text

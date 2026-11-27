@@ -4,12 +4,14 @@ Source repository for https://robotchronograf.org.
 
 ## CHWEB-0.1 — Recovery baseline
 
-The original public website archive has been supplied for recovery. Preserve the original homepage and `js/rgc-time.js` before refactoring; review historical technical and licensing claims separately. No production migration is implied by initializing this repository.
+The operator-supplied public homepage and `js/rgc-time.js` have been recovered without source edits. See [Recovery provenance and verification](docs/recovery/CHWEB-0.1.md) for the byte counts, hashes and known limitations.
 
-## Next steps
+The original website is not being replaced by this commit. No production deployment or domain cutover.
 
-- Import the original public source files and verify byte-for-byte against the supplied archive.
-- Create an isolated preview and validate the historic homepage and temporal barcode/QR demo.
+### Next steps
+
+- Create an isolated preview and check visual and functional parity, including the temporal barcode/QR demo.
+- Review external dependencies and historical technical, patent and licensing claims.
 - Integrate articles through the shared OpenRGD CMS with site-scoped public delivery and publication-specific SEO.
 
 No database credentials, private configuration or unpublished research data belong in this repository.
