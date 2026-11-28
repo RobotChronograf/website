@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0a0c;
+            color: #e2e8f0;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top center, #1e293b 0%, #0a0a0c 70%);
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .delicate-border {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #94a3b8, #e2e8f0, #94a3b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .orbit {
+            animation: spin 20s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+
+html{overflow-x:clip} .delay-150{animation-delay:.15s} #ontology,#architecture,#roadmap,#contact{scroll-margin-top:100px} a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid #a5b4fc;outline-offset:4px} .skip-link{position:fixed;top:8px;left:8px;z-index:100;background:#fff;color:#111;padding:12px;transform:translateY(-150%)} .skip-link:focus{transform:none} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.orbit,.fade-in-up,.animate-bounce{animation:none!important;opacity:1!important;transform:none!important}*{transition-duration:0s!important}}
