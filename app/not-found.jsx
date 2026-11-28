@@ -1,0 +1,1 @@
+export default function NotFound(){return <main id="main-content" className="max-w-xl mx-auto px-6 py-24"><h1 className="text-4xl">Page unavailable</h1><p className="text-slate-400 mt-4">This page or publication is not available in the preview.</p><a href="/" className="inline-block mt-6 text-indigo-300 underline">Return home</a></main>}

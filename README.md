@@ -1,17 +1,19 @@
 # Robot Chronograf — website
 
-Source repository for https://robotchronograf.org.
+Source for https://robotchronograf.org.
 
-## CHWEB-0.1 — Recovery baseline
+**CHWEB-0.2 — Next.js preview candidate.** No production migration. Original HTML/script remain unchanged for recovery and comparison.
 
-The operator-supplied public homepage and `js/rgc-time.js` have been recovered without source edits. See [Recovery provenance and verification](docs/recovery/CHWEB-0.1.md) for the byte counts, hashes and known limitations.
+```sh
+npm ci
+npm test
+npm run build
+npm run start
+```
 
-The original website is not being replaced by this commit. No production deployment or domain cutover.
+Use `npm ci` for repeatable installs. Browser tests: `npx playwright install chromium` then `npm run test:e2e`.
 
-### Next steps
+- [Original recovery](docs/recovery/CHWEB-0.1.md)
+- [Preview architecture, decisions and acceptance](docs/recovery/CHWEB-0.2.md)
 
-- Create an isolated preview and check visual and functional parity, including the temporal barcode/QR demo.
-- Review external dependencies and historical technical, patent and licensing claims.
-- Integrate articles through the shared OpenRGD CMS with site-scoped public delivery and publication-specific SEO.
-
-No database credentials, private configuration or unpublished research data belong in this repository.
+The articles provider is disconnected; no database credentials or unpublished research data. Every preview route stays noindex. Real CMS registration, publication and domain cutover are later gates.
