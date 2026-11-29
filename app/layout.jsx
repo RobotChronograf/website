@@ -6,11 +6,13 @@ import '@fontsource/playfair-display/400.css'
 import '@fontsource/playfair-display/600.css'
 import '@fontsource/playfair-display/400-italic.css'
 import './globals.css'
+import JsonLd from '../components/JsonLd'
+import {CANONICAL_ORIGIN,SITE_DESCRIPTION,currentSeoPolicy,robotsMeta,siteJsonLd} from '../lib/seo/policy.mjs'
 
 export const metadata={
-  metadataBase:new URL('https://robotchronograf.org'),
+  metadataBase:new URL(CANONICAL_ORIGIN),
   title:{default:'Robot Chronograf | Temporal OS',template:'%s | Robot Chronograf'},
-  description:'Research into temporal representation, synchronization and provenance for embodied intelligent agents.',
-  robots:{index:false,follow:false}
+  description:SITE_DESCRIPTION,
+  robots:robotsMeta(currentSeoPolicy())
 }
-export default function RootLayout({children}){return <html lang="en" className="scroll-smooth"><body className="antialiased selection:bg-indigo-500 selection:text-white"><a className="skip-link" href="#main-content">Skip to content</a>{children}</body></html>}
+export default function RootLayout({children}){return <html lang="en" className="scroll-smooth"><body className="antialiased selection:bg-indigo-500 selection:text-white"><a className="skip-link" href="#main-content">Skip to content</a><JsonLd value={siteJsonLd()}/>{children}</body></html>}

@@ -9,7 +9,7 @@ export default function SiteNav({home=false}){
     sync();window.addEventListener('scroll',sync,{passive:true})
     return ()=>window.removeEventListener('scroll',sync)
   },[])
-  const links=[['Ontology','/#ontology'],['Architecture','/#architecture'],['Roadmap','/#roadmap'],['Articles','/articles']]
+  const links=[['Ontology','/#ontology'],['Architecture','/#architecture'],['Roadmap','/#roadmap'],['Topics','/topics'],['Articles','/articles']]
   return <nav id="navbar" aria-label="Main navigation" className={'sticky top-0 w-full z-50 transition-all duration-300 px-3 md:px-6 '+(compact?'py-2':'py-6')}>
     <div className="max-w-6xl mx-auto flex justify-between items-center gap-3 glass-panel rounded-full px-4 md:px-6 py-3 shadow-lg shadow-black/20">
       <div className="flex items-center gap-4">
