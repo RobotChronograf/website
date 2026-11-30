@@ -29,7 +29,10 @@ test('Empty CMS and missing articles fail closed',async({page})=>{
 test('SEO foundation stays closed and editorial navigation works',async({page})=>{
  const response=await page.goto('/')
  expect(response.status()).toBe(200)
- await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://robotchronograf.org/')
+ await expect(page.locator('link[rel=canonical]')).toHaveCount(1)
+ // Next.js serializes the bare origin without a trailing slash; both URLs identify the same root.
+ const rootCanonical=await page.locator('link[rel=canonical]').getAttribute('href')
+ expect(new URL(rootCanonical).href).toBe('https://robotchronograf.org/')
  await page.getByRole('link',{name:'Explore research topics'}).click()
  await expect(page.getByRole('heading',{name:'Research topics',exact:true})).toBeVisible()
  await expect(page.locator('link[rel=canonical]')).toHaveAttribute('href','https://robotchronograf.org/topics')
