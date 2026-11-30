@@ -1,0 +1,1337 @@
+{
+  "schema_version": "chweb-editorial-consolidation-v1",
+  "as_of": "2026-11-30",
+  "site_code": "robotchronograf",
+  "domain": "robotchronograf.org",
+  "language": "en",
+  "status": "EDITORIAL_REVIEW_CANDIDATE_NOT_APPROVED",
+  "base": {
+    "main": "c0bacb27d76e033c86c38b6c1eade829d0d417ea",
+    "stack_head": "86b45a6fae42062873fee7ff83788e44b0c5f0a0",
+    "prs": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "source_registry": {
+    "count": 75,
+    "policy": "All registered IDs and exact original URLs preserved; selected external references rechecked in this increment, not a claim that every URL was fetched or every paper fully reviewed.",
+    "alternates": {
+      "P10": {
+        "url": "https://publikationen.bibliothek.kit.edu/en/1000157974",
+        "label": "KIT publication record (DOI 10.1016/j.robot.2023.104415)",
+        "reason": "Publisher direct request returned 403; KIT bibliographic record and publisher search result confirm title and DOI."
+      },
+      "P13": {
+        "url": "https://arxiv.org/abs/2601.20130",
+        "label": "REMAC author preprint and bibliographic record",
+        "reason": "Proceedings direct request returned cache miss; proceedings search result and arXiv record agree on authors, title and ICLR 2026."
+      },
+      "P27": {
+        "url": "https://arxiv.org/html/2506.07339v2",
+        "label": "RTC author manuscript v2 (HTML)",
+        "reason": "Accessible versioned author HTML provides sections 1–3; original proceedings PDF text review retained, no claim of byte equivalence."
+      }
+    },
+    "selected_recheck": [
+      {
+        "ids": [
+          "P01",
+          "P02",
+          "P03",
+          "P06",
+          "P07",
+          "P09",
+          "P11",
+          "P12",
+          "P14",
+          "P15",
+          "P16",
+          "P17",
+          "P18",
+          "P19",
+          "P20",
+          "P21",
+          "P22",
+          "P23",
+          "P26",
+          "P28"
+        ],
+        "status": "OFFICIAL_TEXT_OR_BIBLIOGRAPHIC_RECORD_RECHECKED"
+      },
+      {
+        "ids": [
+          "P10",
+          "P13"
+        ],
+        "status": "DIRECT_FETCH_RESTRICTED_OR_UNAVAILABLE_BIBLIOGRAPHIC_RECORD_CONFIRMED",
+        "note": "Accessible alternate supplied; not a broken-link diagnosis."
+      },
+      {
+        "ids": [
+          "P27"
+        ],
+        "status": "ACCESSIBLE_ALTERNATE_HTML_RECHECKED",
+        "note": "Earlier PDF review scope retained; no byte-equivalence claim."
+      }
+    ],
+    "cross_domain_links": [
+      {
+        "url": "https://openrgd.org/vla",
+        "status": "HTTP_200_CANONICAL_MATCH"
+      },
+      {
+        "url": "https://openrgd.org/research/robot-chronograf",
+        "status": "HTTP_200_CANONICAL_MATCH"
+      },
+      {
+        "url": "https://openrgd.org/architecture/time-memory",
+        "status": "HTTP_200_CANONICAL_MATCH"
+      },
+      {
+        "url": "https://openrgd.org/research/theses/history-versus-memory",
+        "status": "HTTP_200_CANONICAL_MATCH"
+      },
+      {
+        "url": "https://openrgd.org/research/theses/life-continuity-beyond-runtime",
+        "status": "HTTP_200_CANONICAL_MATCH"
+      }
+    ]
+  },
+  "metadata_policy": {
+    "title_target": "Editorial target, not Google limit; unique and descriptive, no keyword stuffing.",
+    "description_target": "Internal review range 100–160 characters; Google may select a different snippet.",
+    "canonical": "Exact planned origin/path; no public claim until approved.",
+    "link_policy": "A10 links to A01–A09; each article links to A10 and its planned related articles. Link metadata is not exposed until target is actually published and eligible.",
+    "google_guidance": [
+      "https://developers.google.com/search/docs/appearance/title-link",
+      "https://developers.google.com/search/docs/appearance/snippet",
+      "https://developers.google.com/search/docs/crawling-indexing/links-crawlable"
+    ]
+  },
+  "cms_handoff": {
+    "repository": "italiarobotica/italiarobotica",
+    "pr": 9,
+    "ref": "37d83ea95c2955f320ba12a8fe536a3c156c53b5",
+    "status": "HOLD_AUTHENTICATED_QA_AND_CONSUMER_ACCEPTANCE",
+    "format": "markdown_v1",
+    "source_paths": [
+      "components/editorial-markdown.tsx",
+      "components/admin/content-editor.tsx",
+      "database/migrations/20261129001641_chweb_03b_universal_multisite_editorial_delivery_v1.sql"
+    ],
+    "consumer_path": "lib/cms/delivery.mjs",
+    "gaps": [
+      "CMS Markdown preview does not implement tables, fenced code or indented code; Chronograf consumer currently accepts only paragraph/heading/source blocks. Preserve full Markdown and test render parity; do not flatten or silently drop scientific content.",
+      "Use exact published snapshot metadata.seo, body, sources and internal_links from editorial delivery v1. Existing DTO title/summary fallback must not override explicit SEO.",
+      "Resolve real author and published/review dates from authorized CMS metadata; no invented authorship or date.",
+      "CMS save currently defaults missing source verified_at to save time. Owner must confirm semantics/representation of bibliographic verification before mapping review statuses; do not interpret a save timestamp as scientific verification.",
+      "Render only eligible internal links and safe HTTPS external links. Bibliography and inline citation links must remain usable without duplicating whole bibliographies."
+    ],
+    "draft_packet": "Offline generator only; no API call, no credentials, no content IDs, no approval. Do not execute a CMS write based on packet without site-scoped authenticated QA and editor decision.",
+    "publication_guard": {
+      "listed": false,
+      "robots_index": false,
+      "robots_follow": false,
+      "featured": false
+    }
+  },
+  "articles": [
+    {
+      "id": "A01",
+      "topic": "time",
+      "slug": "time-synchronization-in-robotics",
+      "title": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+      "path": "docs/editorial/time-wave/time-synchronization-in-robotics.md",
+      "canonical_path": "/articles/time-synchronization-in-robotics",
+      "canonical_url": "https://robotchronograf.org/articles/time-synchronization-in-robotics",
+      "summary": "A practical introduction to relating robot clocks, acquisition times and network delays, with a worked NTP exchange and the proposed Chronograf clock-domain model.",
+      "seo_title": "Time Synchronization in Robotics: NTP, PTP and Clocks",
+      "meta_description": "Learn how robot clocks, sensor timestamps, network offset, NTP and PTP relate—and why synchronization needs measured uncertainty.",
+      "focus_keyword": "time synchronization in robotics",
+      "secondary_keywords": [
+        "robot clock synchronization",
+        "ROS 2 time synchronization",
+        "NTP vs PTP robotics"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P01",
+        "P02",
+        "P14",
+        "P15",
+        "I01",
+        "I09"
+      ],
+      "claims": [
+        {
+          "text": "NTP four timestamp estimator and ambiguity",
+          "sources": [
+            "P02"
+          ],
+          "status": "EXTERNAL_METHOD_SYNTHETIC_EXAMPLE"
+        },
+        {
+          "text": "PTP scope and hardware timestamping",
+          "sources": [
+            "P14",
+            "P15"
+          ],
+          "status": "PUBLIC_SCOPE_AND_DOCUMENTATION"
+        },
+        {
+          "text": "TimeAtom and ClockDomainRef",
+          "sources": [
+            "I01",
+            "I09"
+          ],
+          "status": "HISTORICAL_DRAFT_AND_CANDIDATE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A02",
+          "label": "Monotonic vs Wall Clock in Robotics",
+          "path": "/articles/monotonic-vs-wall-clock-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A03",
+          "label": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+          "path": "/articles/timestamp-uncertainty-in-robotics",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A06",
+          "label": "Causal Ordering in Multi-Robot Systems",
+          "path": "/articles/causal-ordering-in-multi-robot-systems",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Offset estimate, delay asymmetry and acquisition-vs-network synchronization separated.",
+        "remaining": "IEEE 1588 public scope only; full standard and exact PTP profile needed for implementation advice; no calibrated robot clock evidence."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A02",
+      "topic": "time",
+      "slug": "monotonic-vs-wall-clock-in-robotics",
+      "title": "Monotonic vs Wall Clock in Robotics",
+      "path": "docs/editorial/time-wave/monotonic-vs-wall-clock-in-robotics.md",
+      "canonical_path": "/articles/monotonic-vs-wall-clock-in-robotics",
+      "canonical_url": "https://robotchronograf.org/articles/monotonic-vs-wall-clock-in-robotics",
+      "summary": "An engineering guide to choosing local duration clocks, wall-clock event labels and ROS simulation time without conflating their different guarantees.",
+      "seo_title": "Monotonic vs Wall Clock in Robotics: Timeouts and ROS Time",
+      "meta_description": "Choose the right clock for robot deadlines, event timestamps, simulation and replay. Explore Linux clock behavior and OpenRGD's candidate time-domain model.",
+      "focus_keyword": "monotonic vs wall clock",
+      "secondary_keywords": [
+        "monotonic clock robotics",
+        "ROS time vs steady time",
+        "clock_gettime robotics"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P01",
+        "P03",
+        "P16",
+        "I01",
+        "I09",
+        "I16",
+        "E04"
+      ],
+      "claims": [
+        {
+          "text": "Linux realtime/monotonic/raw/boottime semantics",
+          "sources": [
+            "P03",
+            "P16"
+          ],
+          "status": "EXTERNAL_DOCUMENTATION"
+        },
+        {
+          "text": "ROS abstraction, pause and jump behavior",
+          "sources": [
+            "P01"
+          ],
+          "status": "DESIGN_DOCUMENT_NOT_VERSION_SPECIFIC_API"
+        },
+        {
+          "text": "Local monotonic session scope and synthetic workload",
+          "sources": [
+            "I16",
+            "E04"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A01",
+          "label": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+          "path": "/articles/time-synchronization-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A04",
+          "label": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+          "path": "/articles/robot-event-logging-and-replay",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A07",
+          "label": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+          "path": "/articles/temporal-reasoning-in-embodied-ai",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Clock domain, reboot and Linux monotonic semantics distinguished; original executable example retained.",
+        "remaining": "ROS design is not a distribution-specific API tutorial; use supported runtime versions in implementation."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A03",
+      "topic": "time",
+      "slug": "timestamp-uncertainty-in-robotics",
+      "title": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+      "path": "docs/editorial/time-wave/timestamp-uncertainty-in-robotics.md",
+      "canonical_path": "/articles/timestamp-uncertainty-in-robotics",
+      "canonical_url": "https://robotchronograf.org/articles/timestamp-uncertainty-in-robotics",
+      "summary": "A metrology-based explanation of timestamp granularity, accuracy and uncertainty, illustrated with a synthetic uncertainty budget and the TimeAtom candidate.",
+      "seo_title": "Timestamp Uncertainty in Robotics: Resolution vs Accuracy",
+      "meta_description": "Understand timestamp uncertainty, clock resolution and measurement accuracy with a worked uncertainty budget and Chronograf's candidate TimeAtom model.",
+      "focus_keyword": "timestamp uncertainty in robotics",
+      "secondary_keywords": [
+        "timestamp accuracy vs precision",
+        "clock drift and jitter",
+        "time measurement uncertainty"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "I01",
+        "I09"
+      ],
+      "claims": [
+        {
+          "text": "VIM terminology",
+          "sources": [
+            "P17",
+            "P18",
+            "P19",
+            "P20"
+          ],
+          "status": "EXTERNAL_DEFINITIONS"
+        },
+        {
+          "text": "Combined and expanded uncertainty examples",
+          "sources": [
+            "P21",
+            "P22",
+            "P23"
+          ],
+          "status": "EXTERNAL_METHOD_SYNTHETIC_EXAMPLE"
+        },
+        {
+          "text": "Declared exponent and TimeAtom evidence boundary",
+          "sources": [
+            "I01",
+            "I09"
+          ],
+          "status": "HISTORICAL_DRAFT_AND_CANDIDATE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A01",
+          "label": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+          "path": "/articles/time-synchronization-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Encoding granularity, VIM metrological terminology and statistical versus hard bounds clarified.",
+        "remaining": "Full GUM and measurement model needed for any actual calibration; worked budget synthetic."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A04",
+      "topic": "history",
+      "slug": "robot-event-logging-and-replay",
+      "title": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+      "path": "docs/editorial/history-wave/robot-event-logging-and-replay.md",
+      "canonical_path": "/articles/robot-event-logging-and-replay",
+      "canonical_url": "https://robotchronograf.org/articles/robot-event-logging-and-replay",
+      "summary": "A guide to preserving the meaning and provenance of recorded robot events, distinguishing acquisition, reception and replay from physical reproducibility.",
+      "seo_title": "Robot Event Logging and Replay: ROS 2 and Evidence",
+      "meta_description": "Understand robot event logging and replay, ROS 2 rosbag2 timestamps, acquisition and receipt order, and what reproducible robot evidence requires.",
+      "focus_keyword": "robot event logging and replay",
+      "secondary_keywords": [
+        "rosbag2 replay",
+        "robot event history",
+        "robot replay reproducibility"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P01",
+        "P05",
+        "P24",
+        "P25",
+        "I09",
+        "I10",
+        "I13",
+        "I14",
+        "I16",
+        "I20",
+        "E05"
+      ],
+      "claims": [
+        {
+          "text": "Different acquisition, send and receive coordinates; Jazzy source fallback",
+          "sources": [
+            "P01",
+            "P24",
+            "P25"
+          ],
+          "status": "PINNED_DOCUMENTATION_AND_SOURCE"
+        },
+        {
+          "text": "SO-101 smoke and N150 diagnostics",
+          "sources": [
+            "I20",
+            "I16",
+            "E05"
+          ],
+          "status": "OPERATOR_REPORTED_AND_CANDIDATE"
+        },
+        {
+          "text": "Chronon, replay and historical writer boundary",
+          "sources": [
+            "I09",
+            "I10",
+            "I13",
+            "I14"
+          ],
+          "status": "CANDIDATE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A02",
+          "label": "Monotonic vs Wall Clock in Robotics",
+          "path": "/articles/monotonic-vs-wall-clock-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A08",
+          "label": "Robot Memory vs History: Evidence and Revisable Interpretation",
+          "path": "/articles/robot-memory-vs-history",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Pinned Jazzy receive/send semantics and source evidence limitations kept distinct; replay-order fixture explicitly synthetic.",
+        "remaining": "No ROS binary/physical replay or raw SO-101 dataset and N150 log review; publication of quantitative case study requires owner evidence clearance."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A05",
+      "topic": "history",
+      "slug": "temporal-provenance-in-autonomous-systems",
+      "title": "Temporal Provenance in Autonomous Systems",
+      "path": "docs/editorial/history-wave/temporal-provenance-in-autonomous-systems.md",
+      "canonical_path": "/articles/temporal-provenance-in-autonomous-systems",
+      "canonical_url": "https://robotchronograf.org/articles/temporal-provenance-in-autonomous-systems",
+      "summary": "An architectural guide to separating event-time assertions, committed historical availability and later interpretation, with provenance and trust boundaries.",
+      "seo_title": "Temporal Provenance: Event Time, History and Trust",
+      "meta_description": "Explore temporal provenance in autonomous systems: event, commit and knowledge time, trusted timestamping, and the proposed Chronon history model.",
+      "focus_keyword": "temporal provenance",
+      "secondary_keywords": [
+        "timestamp provenance",
+        "trusted timestamping",
+        "bitemporal robot evidence"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P06",
+        "P07",
+        "P26",
+        "P11",
+        "I09",
+        "I10",
+        "I12",
+        "I13",
+        "I14",
+        "I19"
+      ],
+      "claims": [
+        {
+          "text": "Provenance and timestamp evidence boundaries",
+          "sources": [
+            "P06",
+            "P07",
+            "P26"
+          ],
+          "status": "EXTERNAL_STANDARD_CONCEPTUAL"
+        },
+        {
+          "text": "Valid vs transaction time",
+          "sources": [
+            "P11"
+          ],
+          "status": "PUBLISHER_ABSTRACT_ONLY"
+        },
+        {
+          "text": "Legacy import, opaque handles, request receipt and privacy",
+          "sources": [
+            "I09",
+            "I10",
+            "I12",
+            "I13",
+            "I14",
+            "I19"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A03",
+          "label": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+          "path": "/articles/timestamp-uncertainty-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A04",
+          "label": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+          "path": "/articles/robot-event-logging-and-replay",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A06",
+          "label": "Causal Ordering in Multi-Robot Systems",
+          "path": "/articles/causal-ordering-in-multi-robot-systems",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A08",
+          "label": "Robot Memory vs History: Evidence and Revisable Interpretation",
+          "path": "/articles/robot-memory-vs-history",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 4,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Valid time, source assertion and committed availability separated; RFC timestamping does not prove event truth.",
+        "remaining": "Temporal database paper abstract-only; no operational History, TSA or privacy claim."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A06",
+      "topic": "history",
+      "slug": "causal-ordering-in-multi-robot-systems",
+      "title": "Causal Ordering in Multi-Robot Systems",
+      "path": "docs/editorial/history-wave/causal-ordering-in-multi-robot-systems.md",
+      "canonical_path": "/articles/causal-ordering-in-multi-robot-systems",
+      "canonical_url": "https://robotchronograf.org/articles/causal-ordering-in-multi-robot-systems",
+      "summary": "A distributed-systems introduction to logical clocks, local ordering and dependency graphs, with a worked two-agent example and Chronon context.",
+      "seo_title": "Causal Ordering in Robotics: Lamport Clocks and Events",
+      "meta_description": "Learn how logical clocks, partial order and causal graphs explain distributed robot events, and how Chronograf proposes to preserve distinct orders.",
+      "focus_keyword": "causal ordering in distributed systems",
+      "secondary_keywords": [
+        "Lamport clocks robotics",
+        "multi-robot event ordering",
+        "logical clocks vs physical clocks"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P08",
+        "P02",
+        "I02",
+        "I07",
+        "I09",
+        "I14"
+      ],
+      "claims": [
+        {
+          "text": "Happened-before, Lamport condition and total-order extension",
+          "sources": [
+            "P08"
+          ],
+          "status": "PRIMARY_TEXT_REVIEWED_SECTIONS"
+        },
+        {
+          "text": "Physical time synchronization differs from logical order",
+          "sources": [
+            "P02",
+            "P08"
+          ],
+          "status": "EXTERNAL_METHOD_CONCEPTUAL"
+        },
+        {
+          "text": "Chronon predecessor vs causal parents, legacy anchor incompatibility",
+          "sources": [
+            "I02",
+            "I07",
+            "I09",
+            "I14"
+          ],
+          "status": "HISTORICAL_AND_CANDIDATE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A01",
+          "label": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+          "path": "/articles/time-synchronization-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Logical order and physical causal evidence separated; no global ordering inferred from handles.",
+        "remaining": "Original Lamport text reviewed in earlier wave; PDF screenshot/full visual review unavailable; no actual distributed robot experiment."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A07",
+      "topic": "intelligence",
+      "slug": "temporal-reasoning-in-embodied-ai",
+      "title": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+      "path": "docs/editorial/intelligence-wave/temporal-reasoning-in-embodied-ai.md",
+      "canonical_path": "/articles/temporal-reasoning-in-embodied-ai",
+      "canonical_url": "https://robotchronograf.org/articles/temporal-reasoning-in-embodied-ai",
+      "summary": "A technical guide to observation age, inference delay and result validity, relating external action-chunking research to scoped OpenRGD Cognition candidates.",
+      "seo_title": "Temporal Reasoning in Embodied AI: Latency and Context",
+      "meta_description": "Explore observation age, asynchronous inference, action chunking and temporal validity with a synthetic example and OpenRGD Cognition's boundaries.",
+      "focus_keyword": "temporal reasoning in embodied AI",
+      "secondary_keywords": [
+        "robot temporal reasoning",
+        "asynchronous VLA inference",
+        "stale observations robotics"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P09",
+        "P27",
+        "P13",
+        "P28",
+        "I09",
+        "I15",
+        "I16",
+        "I21",
+        "E07",
+        "E04",
+        "E05"
+      ],
+      "claims": [
+        {
+          "text": "Chunk prediction/execution distinction and overlapping inference",
+          "sources": [
+            "P09",
+            "P27"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "REMAC intra-chunk mismatch and bounded delay limitation",
+          "sources": [
+            "P13",
+            "P28"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "Qualified time and fixture-only COG admission/expiry; no physical verification",
+          "sources": [
+            "I09",
+            "I15",
+            "I16",
+            "I21",
+            "E07"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Synthetic N150 laboratory and OS CI distinct evidence",
+          "sources": [
+            "E04",
+            "E05"
+          ],
+          "status": "CI_AND_OPERATOR_REPORTED"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A02",
+          "label": "Monotonic vs Wall Clock in Robotics",
+          "path": "/articles/monotonic-vs-wall-clock-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A08",
+          "label": "Robot Memory vs History: Evidence and Revisable Interpretation",
+          "path": "/articles/robot-memory-vs-history",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A09",
+          "label": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+          "path": "/articles/robot-lifecycle-continuity",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Original capture lifetime is distinct from inference/result duration; accessible primary manuscript links added.",
+        "remaining": "No reproduced RTC/REMAC experiment; relevant text only, not a comprehensive paper evaluation or safety claim."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A08",
+      "topic": "intelligence",
+      "slug": "robot-memory-vs-history",
+      "title": "Robot Memory vs History: Evidence and Revisable Interpretation",
+      "path": "docs/editorial/intelligence-wave/robot-memory-vs-history.md",
+      "canonical_path": "/articles/robot-memory-vs-history",
+      "canonical_url": "https://robotchronograf.org/articles/robot-memory-vs-history",
+      "summary": "A research guide to revisable robot memory and traceable historical evidence, with a synthetic annotation example and the proposed Chronon–Memory boundary.",
+      "seo_title": "Robot Memory vs History: Episodic Memory and Evidence",
+      "meta_description": "Explore robot memory, episodic knowledge and revisable interpretation. Learn why OpenRGD proposes a separate Chronon history and traceable memory projections.",
+      "focus_keyword": "robot memory vs history",
+      "secondary_keywords": [
+        "robot episodic memory",
+        "robot autobiographical memory",
+        "robot memory provenance"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P10",
+        "P29",
+        "P06",
+        "P11",
+        "I09",
+        "I10",
+        "I14",
+        "I15",
+        "I17",
+        "I19",
+        "I23"
+      ],
+      "claims": [
+        {
+          "text": "ArmarX memory architecture and episodic data",
+          "sources": [
+            "P10",
+            "P29"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "Derived projection vs canonical historical record and ML-001 layer summary",
+          "sources": [
+            "I09",
+            "I10",
+            "I23"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        },
+        {
+          "text": "Oneiric review remains synthetic and History is blocked",
+          "sources": [
+            "I15",
+            "I14"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Provenance, temporal distinction and retention limits",
+          "sources": [
+            "P06",
+            "P11",
+            "I14",
+            "I19",
+            "I17"
+          ],
+          "status": "EXTERNAL_CONCEPTS_AND_OPEN_GOVERNANCE"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A04",
+          "label": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+          "path": "/articles/robot-event-logging-and-replay",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A07",
+          "label": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+          "path": "/articles/temporal-reasoning-in-embodied-ai",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A09",
+          "label": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+          "path": "/articles/robot-lifecycle-continuity",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 4,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Provenance and revision lineage remain separate from mutable interpretation; explicit policy-dependent disclosure.",
+        "remaining": "ArmarX selected text/pages only; database abstract-only; real memory persistence and privacy governance remain unverified."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A09",
+      "topic": "intelligence",
+      "slug": "robot-lifecycle-continuity",
+      "title": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+      "path": "docs/editorial/intelligence-wave/robot-lifecycle-continuity.md",
+      "canonical_path": "/articles/robot-lifecycle-continuity",
+      "canonical_url": "https://robotchronograf.org/articles/robot-lifecycle-continuity",
+      "summary": "An architecture guide to separating Life, software agent, physical embodiment and runtime identity across reboot, restore and declared physical changes.",
+      "seo_title": "Robot Lifecycle Continuity: Identity, Reboot and Restore",
+      "meta_description": "Explore persistent robot identity, reboot, restore, migration and embodiment changes with the candidate OpenRGD Core-C and Evolution architecture.",
+      "focus_keyword": "robot lifecycle continuity",
+      "secondary_keywords": [
+        "persistent robot identity",
+        "robot reboot vs restore",
+        "embodied agent identity"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "P12",
+        "I09",
+        "I11",
+        "I13",
+        "I14",
+        "I17",
+        "I22",
+        "I23",
+        "I24",
+        "E01",
+        "E06",
+        "E08"
+      ],
+      "claims": [
+        {
+          "text": "Seven record roles and receiver-side verification, restart and restore distinctions",
+          "sources": [
+            "I11",
+            "I14",
+            "E01"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Exact association and physical revision vs model/calibration change",
+          "sources": [
+            "I22",
+            "I23",
+            "I24",
+            "E08"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Time/provenance references do not authenticate life or create history",
+          "sources": [
+            "P12",
+            "I09",
+            "I13",
+            "I14"
+          ],
+          "status": "EXTERNAL_CONCEPT_AND_CANDIDATE"
+        },
+        {
+          "text": "Same-artifact rollback is not life continuity; research hypothesis remains open",
+          "sources": [
+            "E06",
+            "I17"
+          ],
+          "status": "OPERATOR_REPORTED_AND_HYPOTHESIS"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A08",
+          "label": "Robot Memory vs History: Evidence and Revisable Interpretation",
+          "path": "/articles/robot-memory-vs-history",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A10",
+          "label": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+          "path": "/articles/robot-chronograf-architecture",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Source integrity, physical enrollment, Life and role authority separated; same-artifact rollback not Life continuity.",
+        "remaining": "Core-C/Evolution/History owner acceptance and real authority tests still open."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    },
+    {
+      "id": "A10",
+      "topic": "time",
+      "slug": "robot-chronograf-architecture",
+      "title": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+      "path": "docs/editorial/architecture-wave/robot-chronograf-architecture.md",
+      "canonical_path": "/articles/robot-chronograf-architecture",
+      "canonical_url": "https://robotchronograf.org/articles/robot-chronograf-architecture",
+      "summary": "An orientation to the Robot Chronograf research programme, tracing the 2025 temporal architecture to candidate TimeAtom, AnchorRef64, Chronon, History and Life contracts.",
+      "seo_title": "Robot Chronograf Architecture: TimeAtom, Chronon and History",
+      "meta_description": "Explore Robot Chronograf's temporal architecture, from the 2025 RGC drafts to TimeAtom, AnchorRef64, Chronon, History, Memory and Life candidates.",
+      "focus_keyword": "robot chronograf architecture",
+      "secondary_keywords": [
+        "Chronograf TimeAtom",
+        "Temporal Barcode",
+        "Chronon robot history"
+      ],
+      "search_intent": "informational_technical",
+      "source_ids": [
+        "I25",
+        "I26",
+        "I27",
+        "I01",
+        "I02",
+        "I03",
+        "I28",
+        "I33",
+        "I04",
+        "I05",
+        "I29",
+        "I30",
+        "I31",
+        "I32",
+        "I34",
+        "I36",
+        "I37",
+        "I38",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I35",
+        "E04",
+        "E05",
+        "E07",
+        "E08",
+        "P01",
+        "P06",
+        "P08"
+      ],
+      "claims": [
+        {
+          "text": "Historical documents, ontology and incompatible RGC-16 versions",
+          "sources": [
+            "I25",
+            "I26",
+            "I27",
+            "I02",
+            "I34",
+            "I18"
+          ],
+          "status": "HISTORICAL_DRAFT_SOURCE_REVIEW"
+        },
+        {
+          "text": "Temporal profile and template values",
+          "sources": [
+            "I01",
+            "I02",
+            "I03",
+            "I28",
+            "I33",
+            "I04"
+          ],
+          "status": "DECLARED_NOT_MEASURED"
+        },
+        {
+          "text": "TimeAtom, opaque anchors, legacy incompatibility and History",
+          "sources": [
+            "I09",
+            "I06",
+            "I07",
+            "I13",
+            "I14",
+            "I12"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        },
+        {
+          "text": "Cognition, Memory, Life and Evolution",
+          "sources": [
+            "I10",
+            "I11",
+            "I15",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "E07",
+            "E08"
+          ],
+          "status": "CANDIDATE_AND_SCOPED_CI"
+        },
+        {
+          "text": "Source implementation gaps and rights",
+          "sources": [
+            "I05",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I36",
+            "I37",
+            "I38",
+            "I25"
+          ],
+          "status": "SOURCE_AUDIT_OWNER_REVIEW"
+        },
+        {
+          "text": "Runtime evidence boundary",
+          "sources": [
+            "I16",
+            "E04",
+            "E05"
+          ],
+          "status": "CI_AND_OPERATOR_REPORTED"
+        }
+      ],
+      "internal_links": [
+        {
+          "target": "A01",
+          "label": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+          "path": "/articles/time-synchronization-in-robotics",
+          "relation_type": "related",
+          "sort_order": 0,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A02",
+          "label": "Monotonic vs Wall Clock in Robotics",
+          "path": "/articles/monotonic-vs-wall-clock-in-robotics",
+          "relation_type": "related",
+          "sort_order": 1,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A03",
+          "label": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+          "path": "/articles/timestamp-uncertainty-in-robotics",
+          "relation_type": "related",
+          "sort_order": 2,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A04",
+          "label": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+          "path": "/articles/robot-event-logging-and-replay",
+          "relation_type": "related",
+          "sort_order": 3,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A05",
+          "label": "Temporal Provenance in Autonomous Systems",
+          "path": "/articles/temporal-provenance-in-autonomous-systems",
+          "relation_type": "related",
+          "sort_order": 4,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A06",
+          "label": "Causal Ordering in Multi-Robot Systems",
+          "path": "/articles/causal-ordering-in-multi-robot-systems",
+          "relation_type": "related",
+          "sort_order": 5,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A07",
+          "label": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+          "path": "/articles/temporal-reasoning-in-embodied-ai",
+          "relation_type": "related",
+          "sort_order": 6,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A08",
+          "label": "Robot Memory vs History: Evidence and Revisable Interpretation",
+          "path": "/articles/robot-memory-vs-history",
+          "relation_type": "related",
+          "sort_order": 7,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        },
+        {
+          "target": "A09",
+          "label": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+          "path": "/articles/robot-lifecycle-continuity",
+          "relation_type": "related",
+          "sort_order": 8,
+          "activation": "ONLY_IF_TARGET_PUBLISHED_AND_ELIGIBLE"
+        }
+      ],
+      "scope_notice": "Preserve the Research status blockquote and all scientific limitations in the body.",
+      "editorial_review": {
+        "finding": "Historical source differences preserved, legal declarations neutralized, implementation gaps kept explicit.",
+        "remaining": "Rights and patent wording owner review; original PDF text extracted but not rendered, English manual glyph artifacts; no clock/manifest/anchor runtime execution."
+      },
+      "scientific_owner_approval": "PENDING",
+      "editorial_approval": "PENDING",
+      "rights_approval": "PENDING",
+      "author": null,
+      "published_at": null,
+      "keyword_metrics": "UNMEASURED",
+      "status": "REVIEW_CANDIDATE_NOT_PUBLICATION"
+    }
+  ],
+  "gates": [
+    "Scientific owner and editorial approval for all ten exact revised documents.",
+    "Rights clearance and historical patent/license wording review, particularly A10 and original documents.",
+    "Author/Research/Trust pages CHWEB-0.4B.3B; real attribution and methodology, no invented credentials.",
+    "CMS authenticated QA and lossless Markdown/SEO/source/related-link acceptance CHWEB-0.4B.4.",
+    "Domain cutover, preview/alias isolation and release lock removal only after public acceptance; GSC verification and sitemap submission separately."
+  ]
+}

@@ -1,6 +1,8 @@
 # Robot Event Logging and Replay: Evidence, Time and Reproducibility
 
-> EDITORIAL DRAFT — not approved or published. Source-backed engineering guide. The worked examples are synthetic; project evidence is identified with its actual scope.
+> EDITORIAL DRAFT — not approved or published.
+
+> Research status: Source-backed engineering guide. The worked examples are synthetic; project evidence is identified with its actual scope.
 
 When a robot makes an unexpected movement, a log may tell us which commands were published and which observations arrived. It may not tell us when a sensor acquired those observations, what the robot physically did, or why a controller accepted a particular command. These distinctions determine what an engineer can reproduce from a recording.
 
@@ -24,11 +26,11 @@ A diagnostic trace may become an input to a historical record. It does not becom
 
 ## ROS 2 rosbag2: what a bag preserves
 
-The ROS 2 rosbag2 project records and replays communications [P05]. In the reviewed Jazzy source revision, the README describes playback of multiple bags using recording reception timestamps, and a recording option that uses the latest received simulation clock value [P24]. The storage message structure distinguishes a reception timestamp from an initial publication timestamp; when the latter is unavailable it can fall back to the former [P25]. A message's own acquisition timestamp, if present, is still a separate field with application-defined meaning.
+The ROS 2 rosbag2 project records and replays communications ([P05](https://github.com/ros2/rosbag2)). In the reviewed Jazzy source revision, the README describes playback of multiple bags using recording reception timestamps, and a recording option that uses the latest received simulation clock value ([P24](https://github.com/ros2/rosbag2/blob/12b5e8ba4eb5665501a16f0d9e050552a1149f56/README.md)). The storage message structure distinguishes a reception timestamp from an initial publication timestamp; when the latter is unavailable it can fall back to the former ([P25](https://github.com/ros2/rosbag2/blob/12b5e8ba4eb5665501a16f0d9e050552a1149f56/rosbag2_storage/include/rosbag2_storage/serialized_bag_message.hpp)). A message's own acquisition timestamp, if present, is still a separate field with application-defined meaning.
 
 This matters even when all values are expressed in nanoseconds. A bag may faithfully preserve a received message while its source time remains unknown. Transport behavior, QoS, recording configuration, storage plugins and software version can affect what is captured and how it is subsequently presented. Inspect the selected release and configuration rather than generalizing the behavior of one branch to all ROS 2 distributions.
 
-ROS time can also be paused or moved during a simulation or replay [P01]. A recording timeline should not silently replace a physical device's monotonic watchdog clock. In an offline analysis, replay into isolated consumers or a simulator. Do not feed archived commands into a live actuator interface; physical execution requires a separate validated procedure and authorization.
+ROS time can also be paused or moved during a simulation or replay ([P01](https://design.ros2.org/articles/clock_and_time.html)). A recording timeline should not silently replace a physical device's monotonic watchdog clock. In an offline analysis, replay into isolated consumers or a simulator. Do not feed archived commands into a live actuator interface; physical execution requires a separate validated procedure and authorization.
 
 ## A synthetic example: the order changed in transit
 
@@ -39,7 +41,7 @@ Consider two observation messages from different sensors. Assume that the listed
 | camera-1 | 100 | 130 | 30 |
 | imu-1 | 110 | 115 | 5 |
 
-The camera observation was acquired first in this example. The IMU message arrived first. A receive-ordered playback yields imu-1 then camera-1; a replay by acquisition time yields the opposite sequence. Neither sequence should be labeled as a complete causal history.
+The camera observation was acquired first in this example. The IMU message arrived first. In this synthetic example, sorting the messages for replay by reception time yields imu-1 then camera-1; sorting by acquisition time yields the opposite sequence. Neither sequence should be labeled as a complete causal history.
 
 If acquisition time is unavailable, the acquisition ordering cannot be inferred merely by sorting reception times. If the observations are on different unaligned clocks, subtracting them is not justified. A recorder should preserve missing or uncertain fields rather than synthesizing an apparently precise value.
 
@@ -53,21 +55,19 @@ A deterministic computation may produce repeatable results under controlled inpu
 
 ## Evidence from the OpenRGD laboratories
 
-The published SO-101 laboratory evidence registry reports a local smoke recording of one non-video episode, 448 samples over a reported 15-second window, followed by an operator-confirmed replay [I20]. No raw dataset, independently reconstructed sampling timeline or quantitative trajectory error is published in that registry. This is a useful commissioning observation, not a validated replay benchmark.
+The published SO-101 laboratory evidence registry reports a local smoke recording of one non-video episode, 448 samples over a reported 15-second window, followed by an operator-confirmed replay ([I20](https://github.com/OpenRGD/openrgd.org/blob/bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664/data/research/so101/evidence.json)). No raw dataset, independently reconstructed sampling timeline or quantitative trajectory error is published in that registry. This is a useful commissioning observation, not a validated replay benchmark.
 
-In a different scope, the COG-RUNTIME-01C service candidate deliberately stores bounded diagnostic snapshots and excludes sample payloads, private reasoning and canonical history [I16]. The later eight-hour N150 public report documents an operator-run synthetic session [E05]. It does not demonstrate a durable Chronon ledger, sensor alignment or sustained model inference. A diagnostic health snapshot is not independent proof of the underlying physical state.
+In a different scope, the COG-RUNTIME-01C service candidate deliberately stores bounded diagnostic snapshots and excludes sample payloads, private reasoning and canonical history ([I16](https://github.com/OpenRGD/rgd-cognition/blob/2612703c7a13efc474dab376c9fa689662183c25/docs/COG-RUNTIME-01C.md)). The later eight-hour N150 public report documents an operator-run synthetic session ([E05](https://github.com/OpenRGD/rgd-cognition/pull/16#issuecomment-7259517099)). It does not demonstrate a durable Chronon ledger, sensor alignment or sustained model inference. A diagnostic health snapshot is not independent proof of the underlying physical state.
 
 These two projects illustrate why the recording's evidence class should travel with the data.
 
 ## Where Chronon and History fit
 
-The OpenRGD Temporal/Chronon profile proposes Temporal Barcode as an event-time envelope and Chronon as an immutable historical object with links to time, payload commitments and dependencies [I09]. The related memory contract separates historical evidence from revisable cognitive projections [I10].
+The OpenRGD Temporal/Chronon profile proposes Temporal Barcode as an event-time envelope and Chronon as an immutable historical object with links to time, payload commitments and dependencies ([I09](https://github.com/OpenRGD/openrgd/blob/afe1a831b950a4e6560f0285a0103fc4eaa343b7/contracts/agent/v0.1.0/contracts/00_TEMPORAL_CHRONON_PROFILE.md)). The related memory contract separates historical evidence from revisable cognitive projections ([I10](https://github.com/OpenRGD/openrgd/blob/afe1a831b950a4e6560f0285a0103fc4eaa343b7/contracts/agent/v0.1.0/contracts/03_CHRONON_MEMORY_CONTRACT.md)).
 
-Core-D subsequently proposes a distinction between an imported event's declared historical time and an actual measurement of the import operation [I13]. Its History boundary requires a separately authorized writer and a durable authenticated receipt [I14]. A replay or a successful cognitive task does not grant History authority. These are candidate contracts, not an operational ledger implementation.
+Core-D subsequently proposes a distinction between an imported event's declared historical time and an actual measurement of the import operation ([I13](https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/TEMPORAL_DELTA.md)). Its History boundary requires a separately authorized writer and a durable authenticated receipt ([I14](https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/COMMIT_AND_QUERY.md)). A replay or a successful cognitive task does not grant History authority. These are candidate contracts, not an operational ledger implementation.
 
 For a future experiment, we would preserve the original authorized capture, document clock-domain mapping and sample loss, perform isolated replay, and compare a predefined result against an independently retained measurement. The History integration would be assessed separately, including receipt verification and recovery from ambiguous commit outcomes.
-
-Related planned reading: Monotonic vs Wall Clock (A02), Temporal Provenance (A05), and Robot Memory vs History (A08). These identifiers refer to the editorial roadmap, not currently published pages.
 
 ## Primary sources and project references
 

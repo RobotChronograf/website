@@ -1,14 +1,16 @@
 # Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy
 
-> EDITORIAL DRAFT — not approved or published. Source-backed metrology introduction; all numerical budgets and event intervals below are synthetic.
+> EDITORIAL DRAFT — not approved or published.
 
-A timestamp with nine decimal places can still describe the wrong instant. The precision of an encoding does not tell us how closely a measurement relates to the event of interest. For robot perception, control and historical evidence, the source of the timestamp and its uncertainty are as important as the numerical value.
+> Research status: Source-backed metrology introduction; all numerical budgets and event intervals below are synthetic.
 
-Timestamp uncertainty in robotics concerns the range or dispersion of plausible values for a defined event time, given the information and measurement method available. Before assigning a number, define the measurand: for example, the time of a physical trigger at a specified point, relative to a particular reference clock.
+A timestamp with nine decimal places can still describe the wrong instant. The granularity of an encoding does not tell us how closely a measurement relates to the event of interest. For robot perception, control and historical evidence, the source of the timestamp and its uncertainty are as important as the numerical value.
+
+Timestamp uncertainty in robotics characterizes the dispersion of values attributable to a defined event time, given the information and measurement method available. An uncertainty statement is not automatically a deterministic error bound. Before assigning a number, define the measurand: for example, the time of a physical trigger at a specified point, relative to a particular reference clock.
 
 ## Resolution, precision, accuracy and uncertainty
 
-The International Vocabulary of Metrology (VIM3) gives these terms distinct meanings [P17–P20]. In engineering shorthand:
+The International Vocabulary of Metrology (VIM3) gives these terms distinct meanings ([P17](https://jcgm.bipm.org/vim/en/2.13.html), [P18](https://jcgm.bipm.org/vim/en/2.15.html), [P19](https://jcgm.bipm.org/vim/en/2.26.html), [P20](https://jcgm.bipm.org/vim/en/4.14.html)). In engineering shorthand:
 
 | Concept | Question to ask |
 |---|---|
@@ -28,7 +30,7 @@ If a producer cannot justify an uncertainty estimate or clock relationship, repr
 
 ## Building an illustrative uncertainty budget
 
-The NIST TN 1297 guidance describes combining uncertainty components and considering covariance [P21]. A Type A evaluation uses statistical analysis of observations; a Type B evaluation uses other relevant information, such as a calibration report or a justified probability model. The type of evaluation does not mean that Type A is always random and Type B always systematic.
+The NIST TN 1297 guidance describes combining uncertainty components and considering covariance ([P21](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty)). A Type A evaluation uses statistical analysis of observations; a Type B evaluation uses other relevant information, such as a calibration report or a justified probability model. The type of evaluation does not mean that Type A is always random and Type B always systematic.
 
 Consider a corrected event-time estimate with the following assumed, independent standard uncertainty components, each already expressed in microseconds on the same measurand:
 
@@ -43,9 +45,9 @@ For an additive model with unit sensitivity coefficients and zero covariance:
     u_c = sqrt(3² + 4² + 12²) = 13 µs
     U = k × u_c = 26 µs when k = 2
 
-The result is a hypothetical combined standard uncertainty of 13 µs; the expanded uncertainty is 26 µs for the chosen factor. A coverage probability near 95% for k = 2 requires appropriate distribution and uncertainty assumptions [P22]. It is not a universal guarantee. Correlated inputs require covariance terms, and unsuitable linearization or distributions require a justified alternative method.
+The result is a hypothetical combined standard uncertainty of 13 µs; the expanded uncertainty is 26 µs for the chosen factor. A coverage probability near 95% for k = 2 requires appropriate distribution and uncertainty assumptions ([P22](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty)). It is not a universal guarantee. Correlated inputs require covariance terms, and unsuitable linearization or distributions require a justified alternative method.
 
-For a separate illustration, if rounding to the nearest 2 µs gives an error uniformly distributed between -1 and +1 µs, its standard uncertainty is 1/sqrt(3), approximately 0.577 µs [P23]. The uniform assumption must be justified and the component must not be double counted. It is not included in the three-component budget above.
+For a separate illustration, if rounding to the nearest 2 µs gives an error uniformly distributed between -1 and +1 µs, its standard uncertainty is 1/sqrt(3), approximately 0.577 µs ([P23](https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty)). The uniform assumption must be justified and the component must not be double counted. It is not included in the three-component budget above.
 
 These are worked arithmetic examples, not observations, instrument specifications or a calibration certificate.
 
@@ -63,13 +65,11 @@ For a study, define acceptance criteria beforehand. Compare the timestamping cha
 
 ## The Chronograf approach — a representation candidate
 
-The historical TimeAtom v1 draft declares decimal tick resolution, a timescale, uncertainty, synchronization class and reference chain. It permits tick granularity down to 10^-18 seconds and names a default uncertainty exponent of -6 [I01]. Those are representational and proposed default values, not evidence that a physical device measures at attosecond resolution or achieves a microsecond uncertainty.
+The historical TimeAtom v1 draft declares decimal tick resolution, a timescale, uncertainty, synchronization class and reference chain. It permits tick granularity down to 10^-18 seconds and names a default uncertainty exponent of -6 ([I01](https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/layers/time_kernel.rcg)). Those are representational and proposed default values, not evidence that a physical device measures at attosecond resolution or achieves a microsecond uncertainty.
 
-The OpenRGD Temporal/Chronon profile adds explicit clock-domain references when the domain cannot otherwise be identified and proposes a hash-linked anchor to the full TimeAtom [I09]. A hash commitment is not itself proof of a qualified clock, measurement quality or source authenticity. The candidate must be reconciled with real metrology and authority implementations before making stronger claims.
+The OpenRGD Temporal/Chronon profile adds explicit clock-domain references when the domain cannot otherwise be identified and proposes a hash-linked anchor to the full TimeAtom ([I09](https://github.com/OpenRGD/openrgd/blob/afe1a831b950a4e6560f0285a0103fc4eaa343b7/contracts/agent/v0.1.0/contracts/00_TEMPORAL_CHRONON_PROFILE.md)). A hash commitment is not itself proof of a qualified clock, measurement quality or source authenticity. The candidate must be reconciled with real metrology and authority implementations before making stronger claims.
 
 A useful future Chronograf experiment would pair a defined sensor event with an independent reference, calculate a documented uncertainty budget and test whether the recorded time relationships satisfy the application's requirements. No such calibrated result is claimed here.
-
-Related planned articles: Time Synchronization in Robotics (A01), Temporal Provenance (A05), and Robot Chronograf Architecture (A10).
 
 ## Primary sources and project references
 
