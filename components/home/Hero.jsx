@@ -14,16 +14,16 @@ export default function Hero(){
                 Robot <span className="serif italic text-gradient">Chronograf</span>
             </h1>
             <p className="text-xs md:text-sm text-slate-500 font-mono mb-3 fade-in-up delay-150">
-                RGC — <span className="text-slate-200">Robot Galactic Clock</span>: a shared temporal reference for embodied agents.
+                RGC — <span className="text-slate-200">temporal architecture research</span> for embodied agents.
             </p>
             <p className="text-lg md:text-xl text-slate-400 font-light tracking-wide mb-12 fade-in-up delay-200 max-w-2xl mx-auto">
-                A Unified Temporal Encoding, Synchronization, and Topology System for Embodied Intelligent Agents.
+                Research into time representation, synchronization, uncertainty and provenance for embodied intelligent agents.
             </p>
             
             <div className="flex flex-col md:flex-row gap-6 justify-center items-center fade-in-up delay-300">
                 <div className="flex items-center gap-3 text-sm text-slate-500">
                     <Cpu className="w-4 h-4" aria-hidden="true" />
-                    <span>RGC-16 Core Word</span>
+                    <span>Historical RGC-16 proposal</span>
                 </div>
                 <div className="w-px h-4 bg-slate-800 hidden md:block"></div>
                 <div className="flex items-center gap-3 text-sm text-slate-500">
@@ -33,7 +33,7 @@ export default function Hero(){
                 <div className="w-px h-4 bg-slate-800 hidden md:block"></div>
                 <div className="flex items-center gap-3 text-sm text-slate-500">
                     <Globe className="w-4 h-4" aria-hidden="true" />
-                    <span>Interplanetary research</span>
+                    <span>Temporal evidence &amp; provenance</span>
                 </div>
             </div>
         </div>
