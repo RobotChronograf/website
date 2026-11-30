@@ -1,0 +1,401 @@
+{
+  "schema_version": "chweb-architecture-editorial-wave-v1",
+  "as_of": "2026-11-30",
+  "research_base": "c31d9306113a0576ebbac6b61b18ad44f7542904",
+  "intelligence_wave_base": "ba1bd994a99e9640dbdf2c9f0a04e974dd70f41c",
+  "topic": "time",
+  "status": "DRAFTS_NOT_APPROVED_NOT_PUBLISHED",
+  "supplemental_sources": [
+    {
+      "id": "I25",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "Chronograf white-paper.pdf",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/Chronograf%20white-paper.pdf",
+      "review": "HISTORICAL_PDF_TEXT_EXTRACTED",
+      "note": "3 pages; 2025 v1.0 draft. Text extracted from pinned PDF bytes; no rendered page review. Historical priority/patent claims not verified.",
+      "blob_sha": "13749244b0d9194d33c7b7db3c2c0552e330174f",
+      "size_bytes": 224340,
+      "page_count": 3
+    },
+    {
+      "id": "I26",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "Manuale tecnico Chronograf.pdf",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/Manuale%20tecnico%20Chronograf.pdf",
+      "review": "HISTORICAL_PDF_TEXT_EXTRACTED",
+      "note": "4 pages; Italian technical manual Vol. 1. Text recovered, copyright footer partially garbled; no rendered page review.",
+      "blob_sha": "b6ccfb1339680954444d441bcc648cdccf32da79",
+      "size_bytes": 278863,
+      "page_count": 4
+    },
+    {
+      "id": "I27",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "Technical Manual.pdf",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/Technical%20Manual.pdf",
+      "review": "HISTORICAL_PDF_TEXT_PARTIAL_GLYPHS",
+      "note": "3 pages; English manual. Readable prose with unmapped glyphs/control artifacts, crosschecked against Italian version; no rendered review.",
+      "blob_sha": "85a0750f05b920bfe79096fa212285062457abfb",
+      "size_bytes": 93104,
+      "page_count": 3
+    },
+    {
+      "id": "I28",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/manifest/chronograf_manifest.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/manifest/chronograf_manifest.rcg",
+      "review": "PINNED_JSONC_READ",
+      "note": "v0.2 draft template; 3 placeholder source hashes and placeholder generation time."
+    },
+    {
+      "id": "I29",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "spec/chronograf/manifest/chronograf_manifest.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/spec/chronograf/manifest/chronograf_manifest.rcg",
+      "review": "PINNED_JSONC_READ",
+      "note": "v0.1 template with nested source entries, no maintenance_group."
+    },
+    {
+      "id": "I30",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "pyproject.toml",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/pyproject.toml",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Alpha 0.1.0; declared Polyform Noncommercial; wheel target differs from observed source directory."
+    },
+    {
+      "id": "I31",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "README.md",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/README.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "References LICENSE_SPEC, absent at inspected tree; claims of stable normative specification do not override draft status."
+    },
+    {
+      "id": "I32",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "README.md",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/README.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Historical conceptual runtime API examples and license wording, not execution evidence."
+    },
+    {
+      "id": "I33",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/tools/build_chronograf.py",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/tools/build_chronograf.py",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Manifest generation source, not executed in editorial audit."
+    },
+    {
+      "id": "I34",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "spec/chronograf/layers/time_channels.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/spec/chronograf/layers/time_channels.rcg",
+      "review": "PINNED_JSONC_READ",
+      "note": "Historical v0.1 array of 21 channels, distinct from v0.2 map."
+    },
+    {
+      "id": "I35",
+      "repository": "OpenRGD/openrgd.org",
+      "ref": "bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664",
+      "path": "app/research/robot-chronograf/page.tsx",
+      "url": "https://github.com/OpenRGD/openrgd.org/blob/bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664/app/research/robot-chronograf/page.tsx",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Existing concise OpenRGD overview; A10 is complementary architectural synthesis."
+    },
+    {
+      "id": "I36",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "LICENSE",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/LICENSE",
+      "review": "PINNED_TREE_METADATA",
+      "note": "Zero-byte LICENSE at this pin; no legal or redistribution conclusion."
+    },
+    {
+      "id": "I37",
+      "repository": "RobotChronograf/chronograf-runtime",
+      "url": "https://github.com/RobotChronograf/chronograf-runtime",
+      "review": "REPOSITORY_METADATA_ONLY",
+      "note": "Reported size 0, no main revision in earlier lookup; no source or operational runtime claimed."
+    },
+    {
+      "id": "I38",
+      "repository": "RobotChronograf/chronograf-server",
+      "url": "https://github.com/RobotChronograf/chronograf-server",
+      "review": "REPOSITORY_METADATA_ONLY",
+      "note": "Reported size 0, no main revision in earlier lookup; no source or operational server claimed."
+    }
+  ],
+  "articles": [
+    {
+      "id": "A10",
+      "slug": "robot-chronograf-architecture",
+      "title": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+      "seo_title": "Robot Chronograf Architecture: TimeAtom, Chronon and History",
+      "description": "Explore Robot Chronograf's temporal architecture, from the 2025 RGC drafts to TimeAtom, AnchorRef64, Chronon, History, Memory and Life candidates.",
+      "source_ids": [
+        "I25",
+        "I26",
+        "I27",
+        "I01",
+        "I02",
+        "I03",
+        "I28",
+        "I33",
+        "I04",
+        "I05",
+        "I29",
+        "I30",
+        "I31",
+        "I32",
+        "I34",
+        "I36",
+        "I37",
+        "I38",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I11",
+        "I12",
+        "I13",
+        "I14",
+        "I15",
+        "I16",
+        "I17",
+        "I18",
+        "I19",
+        "I21",
+        "I22",
+        "I23",
+        "I24",
+        "I35",
+        "E04",
+        "E05",
+        "E07",
+        "E08",
+        "P01",
+        "P06",
+        "P08"
+      ],
+      "definitions": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D14",
+        "D10",
+        "D11",
+        "D12",
+        "D13",
+        "D15",
+        "D16"
+      ],
+      "evidence": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09"
+      ],
+      "related": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09"
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/robot-chronograf-architecture",
+      "file": "robot-chronograf-architecture.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null,
+      "claims": [
+        {
+          "text": "Historical documents, ontology and incompatible RGC-16 versions",
+          "sources": [
+            "I25",
+            "I26",
+            "I27",
+            "I02",
+            "I34",
+            "I18"
+          ],
+          "status": "HISTORICAL_DRAFT_SOURCE_REVIEW"
+        },
+        {
+          "text": "Temporal profile and template values",
+          "sources": [
+            "I01",
+            "I02",
+            "I03",
+            "I28",
+            "I33",
+            "I04"
+          ],
+          "status": "DECLARED_NOT_MEASURED"
+        },
+        {
+          "text": "TimeAtom, opaque anchors, legacy incompatibility and History",
+          "sources": [
+            "I09",
+            "I06",
+            "I07",
+            "I13",
+            "I14",
+            "I12"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        },
+        {
+          "text": "Cognition, Memory, Life and Evolution",
+          "sources": [
+            "I10",
+            "I11",
+            "I15",
+            "I21",
+            "I22",
+            "I23",
+            "I24",
+            "E07",
+            "E08"
+          ],
+          "status": "CANDIDATE_AND_SCOPED_CI"
+        },
+        {
+          "text": "Source implementation gaps and rights",
+          "sources": [
+            "I05",
+            "I29",
+            "I30",
+            "I31",
+            "I32",
+            "I36",
+            "I37",
+            "I38",
+            "I25"
+          ],
+          "status": "SOURCE_AUDIT_OWNER_REVIEW"
+        },
+        {
+          "text": "Runtime evidence boundary",
+          "sources": [
+            "I16",
+            "E04",
+            "E05"
+          ],
+          "status": "CI_AND_OPERATOR_REPORTED"
+        }
+      ],
+      "review_gate": "Owner review of historical encoding, rights/patent, source/package gaps and all candidate authority boundaries. Original PDF text retrieved, visual pages unavailable; English manual partial glyph artifacts. No physical time measurement, runtime execution or full scientific acceptance."
+    }
+  ],
+  "historical_reconciliation": [
+    {
+      "id": "H01",
+      "sources": [
+        "I25",
+        "I26",
+        "I27",
+        "I02",
+        "I34"
+      ],
+      "issue": "Historical RGC-16 example/numbering differs across documents and draft maps.",
+      "status": "OPEN_OWNER_REVIEW"
+    },
+    {
+      "id": "H02",
+      "sources": [
+        "I25",
+        "I28",
+        "I33",
+        "I04"
+      ],
+      "issue": "Historical signed TIM claim versus draft manifest placeholders and unexecuted consistency tooling.",
+      "status": "OPEN_OWNER_REVIEW"
+    },
+    {
+      "id": "H03",
+      "sources": [
+        "I05",
+        "I29",
+        "I30",
+        "I32"
+      ],
+      "issue": "Engine script and manifest structure differ; package target and directory mismatch.",
+      "status": "OPEN_OWNER_REVIEW"
+    },
+    {
+      "id": "H04",
+      "sources": [
+        "I25",
+        "I30",
+        "I31",
+        "I36",
+        "I01"
+      ],
+      "issue": "Historical license labels and absent/empty license files; no verified current patent or rights determination.",
+      "status": "OPEN_OWNER_REVIEW"
+    },
+    {
+      "id": "H05",
+      "sources": [
+        "I06",
+        "I07",
+        "I09"
+      ],
+      "issue": "Historical numeric anchor vs opaque namespace/handle/hash proposal.",
+      "status": "OPEN_OWNER_REVIEW"
+    }
+  ],
+  "fixtures": {
+    "A10": {
+      "anchors": [
+        {
+          "namespace": "boot-A",
+          "handle": "1",
+          "bytes": "local time claim A"
+        },
+        {
+          "namespace": "boot-B",
+          "handle": "1",
+          "bytes": "local time claim B"
+        }
+      ],
+      "cross_domain_order": "UNRESOLVED"
+    }
+  },
+  "gates": [
+    "Scientific and editorial review, actual owner decisions, rights and patent wording clearance.",
+    "CMS authenticated QA and delivery acceptance, domain and alias isolation and indexing activation gates.",
+    "No paid metrics, routes, article approvals, public content, authorship or dates created."
+  ]
+}

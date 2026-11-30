@@ -1,0 +1,5 @@
+# CHWEB-0.4B.2D — Architecture Synthesis
+
+One complete English orientation draft A10 stacked on PR #7. The earlier registry and waves remain unchanged. The three historical PDFs were retrieved from pinned GitHub base64 file contents and their text streams decoded (10 pages total); no visual rendering, English manual contains glyph artifacts. No PDF bytes or private records copied here. Treat their 2025 claims as historical. The source audit identifies RGC-16 naming/numbering and anchor incompatibilities, unfilled manifest templates, source/packaging discrepancies, empty runtime/server metadata and unresolved rights. No claims of actual runtime, clock accuracy, authority or safety. Two editorial tests cover cross-wave completeness and namespaced synthetic commitment lookup. These do not validate Chronograf, History, or a real cryptographic protocol.
+
+Publication lock remains; all ten drafts await independent scientific and editorial review. CMS acceptance, rights clearance, domain cutover and indexing are separate gates.
