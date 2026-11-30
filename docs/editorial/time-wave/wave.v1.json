@@ -1,0 +1,340 @@
+{
+  "schema_version": "chweb-time-editorial-wave-v1",
+  "as_of": "2026-11-30",
+  "research_base": "c31d9306113a0576ebbac6b61b18ad44f7542904",
+  "topic": "time",
+  "status": "DRAFTS_NOT_APPROVED_NOT_PUBLISHED",
+  "source_review": {
+    "P01": "ROS design full relevant HTML sections reviewed; no release-specific API.",
+    "P02": "RFC §8 estimator and document update listing reviewed; no full protocol tutorial.",
+    "P03": "Linux manual clock identifiers reviewed.",
+    "P04": "VIM entries and NIST HTML guidance consulted through supplemental IDs; no assertion of full GUM review.",
+    "I01": "Pinned historical draft reviewed during B.1; no calibration.",
+    "I09": "Pinned formalization candidate re-read; no normative adoption.",
+    "I16": "Pinned candidate document reviewed in B.1; synthetic scope.",
+    "E04": "Exact-head CI result verified in B.1."
+  },
+  "supplemental_sources": [
+    {
+      "id": "P14",
+      "title": "IEEE 1588-2019",
+      "url": "https://standards.ieee.org/ieee/1588/6825/",
+      "review": "OFFICIAL_SCOPE_ONLY",
+      "note": "Public scope and amendments list reviewed. Full standard not obtained; no normative implementation claims."
+    },
+    {
+      "id": "P15",
+      "title": "Linux kernel timestamping",
+      "url": "https://docs.kernel.org/networking/timestamping.html",
+      "review": "SECTION_REVIEWED",
+      "note": "Sections 1.3.1 and 2.1: software vs hardware timestamp locations."
+    },
+    {
+      "id": "P16",
+      "title": "Python 3.10 time module",
+      "url": "https://docs.python.org/3.10/library/time.html",
+      "review": "VERSIONED_DOC_REVIEWED",
+      "note": "Historical documentation; not recommendation to use unsupported release."
+    },
+    {
+      "id": "P17",
+      "title": "JCGM VIM3 2.13",
+      "url": "https://jcgm.bipm.org/vim/en/2.13.html",
+      "review": "DEFINITION_REVIEWED",
+      "note": "Accuracy"
+    },
+    {
+      "id": "P18",
+      "title": "JCGM VIM3 2.15",
+      "url": "https://jcgm.bipm.org/vim/en/2.15.html",
+      "review": "DEFINITION_REVIEWED",
+      "note": "Precision"
+    },
+    {
+      "id": "P19",
+      "title": "JCGM VIM3 2.26",
+      "url": "https://jcgm.bipm.org/vim/en/2.26.html",
+      "review": "DEFINITION_REVIEWED",
+      "note": "Uncertainty"
+    },
+    {
+      "id": "P20",
+      "title": "JCGM VIM3 4.14",
+      "url": "https://jcgm.bipm.org/vim/en/4.14.html",
+      "review": "DEFINITION_REVIEWED",
+      "note": "Resolution"
+    },
+    {
+      "id": "P21",
+      "title": "NIST TN 1297 section 5",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-5-combined-standard-uncertainty",
+      "review": "SECTION_REVIEWED",
+      "note": "Combined standard uncertainty and covariance"
+    },
+    {
+      "id": "P22",
+      "title": "NIST TN 1297 section 6",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-6-expanded-uncertainty",
+      "review": "SECTION_REVIEWED",
+      "note": "Expanded uncertainty and coverage assumptions"
+    },
+    {
+      "id": "P23",
+      "title": "NIST TN 1297 appendix A",
+      "url": "https://www.nist.gov/pml/nist-technical-note-1297/nist-tn-1297-appendix-law-propagation-uncertainty",
+      "review": "SECTION_REVIEWED",
+      "note": "Propagation, Type A and Type B examples"
+    }
+  ],
+  "articles": [
+    {
+      "id": "A01",
+      "slug": "time-synchronization-in-robotics",
+      "title": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+      "seo_title": "Time Synchronization in Robotics: NTP, PTP and Clocks",
+      "description": "Learn how robot clocks, sensor timestamps, network offset, NTP and PTP relate—and why synchronization needs measured uncertainty.",
+      "source_ids": [
+        "P01",
+        "P02",
+        "P14",
+        "P15",
+        "I01",
+        "I09"
+      ],
+      "definitions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "evidence": [
+        "V01"
+      ],
+      "related": [
+        "A02",
+        "A03",
+        "A06"
+      ],
+      "review_gate": "PTP full normative text and selected profile only if adding implementation guidance; verify actual platform; no measured clock accuracy.",
+      "claims": [
+        {
+          "text": "NTP four timestamp estimator and ambiguity",
+          "sources": [
+            "P02"
+          ],
+          "status": "EXTERNAL_METHOD_SYNTHETIC_EXAMPLE"
+        },
+        {
+          "text": "PTP scope and hardware timestamping",
+          "sources": [
+            "P14",
+            "P15"
+          ],
+          "status": "PUBLIC_SCOPE_AND_DOCUMENTATION"
+        },
+        {
+          "text": "TimeAtom and ClockDomainRef",
+          "sources": [
+            "I01",
+            "I09"
+          ],
+          "status": "HISTORICAL_DRAFT_AND_CANDIDATE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/time-synchronization-in-robotics",
+      "file": "time-synchronization-in-robotics.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A02",
+      "slug": "monotonic-vs-wall-clock-in-robotics",
+      "title": "Monotonic vs Wall Clock in Robotics",
+      "seo_title": "Monotonic vs Wall Clock in Robotics: Timeouts and ROS Time",
+      "description": "Choose the right clock for robot deadlines, event timestamps, simulation and replay. Explore Linux clock behavior and OpenRGD's candidate time-domain model.",
+      "source_ids": [
+        "P01",
+        "P03",
+        "P16",
+        "I01",
+        "I09",
+        "I16",
+        "E04"
+      ],
+      "definitions": [
+        "D01",
+        "D02",
+        "D14"
+      ],
+      "evidence": [
+        "V06"
+      ],
+      "related": [
+        "A01",
+        "A04",
+        "A07"
+      ],
+      "review_gate": "Version-specific ROS/API implementation not asserted; confirm actual platform and selected supported runtime if adapting example.",
+      "claims": [
+        {
+          "text": "Linux realtime/monotonic/raw/boottime semantics",
+          "sources": [
+            "P03",
+            "P16"
+          ],
+          "status": "EXTERNAL_DOCUMENTATION"
+        },
+        {
+          "text": "ROS abstraction, pause and jump behavior",
+          "sources": [
+            "P01"
+          ],
+          "status": "DESIGN_DOCUMENT_NOT_VERSION_SPECIFIC_API"
+        },
+        {
+          "text": "Local monotonic session scope and synthetic workload",
+          "sources": [
+            "I16",
+            "E04"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/monotonic-vs-wall-clock-in-robotics",
+      "file": "monotonic-vs-wall-clock-in-robotics.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A03",
+      "slug": "timestamp-uncertainty-in-robotics",
+      "title": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+      "seo_title": "Timestamp Uncertainty in Robotics: Resolution vs Accuracy",
+      "description": "Understand timestamp uncertainty, clock resolution and measurement accuracy with a worked uncertainty budget and Chronograf's candidate TimeAtom model.",
+      "source_ids": [
+        "P17",
+        "P18",
+        "P19",
+        "P20",
+        "P21",
+        "P22",
+        "P23",
+        "I01",
+        "I09"
+      ],
+      "definitions": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "evidence": [
+        "V01"
+      ],
+      "related": [
+        "A01",
+        "A05",
+        "A10"
+      ],
+      "review_gate": "Full metrology model and measurement evidence required for any actual calibration; owner review of historical TimeAtom defaults.",
+      "claims": [
+        {
+          "text": "VIM terminology",
+          "sources": [
+            "P17",
+            "P18",
+            "P19",
+            "P20"
+          ],
+          "status": "EXTERNAL_DEFINITIONS"
+        },
+        {
+          "text": "Combined and expanded uncertainty examples",
+          "sources": [
+            "P21",
+            "P22",
+            "P23"
+          ],
+          "status": "EXTERNAL_METHOD_SYNTHETIC_EXAMPLE"
+        },
+        {
+          "text": "Declared exponent and TimeAtom evidence boundary",
+          "sources": [
+            "I01",
+            "I09"
+          ],
+          "status": "HISTORICAL_DRAFT_AND_CANDIDATE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/timestamp-uncertainty-in-robotics",
+      "file": "timestamp-uncertainty-in-robotics.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    }
+  ],
+  "fixtures": {
+    "A01": {
+      "timestamps_ms": [
+        1000,
+        1008,
+        1010,
+        1010
+      ],
+      "offset_estimate_ms": 4,
+      "delay_ms": 8,
+      "alternate_true_offset_ms": 2,
+      "forward_ms": 6,
+      "reverse_ms": 2,
+      "drift_ppm": 20,
+      "elapsed_s": 60,
+      "drift_ms": 1.2
+    },
+    "A02": {
+      "wall_ms": [
+        10000,
+        5100
+      ],
+      "monotonic_ms": [
+        5000,
+        5100
+      ],
+      "budget_ms": 100,
+      "wall_delta_ms": -4900,
+      "monotonic_delta_ms": 100
+    },
+    "A03": {
+      "components_us": [
+        3,
+        4,
+        12
+      ],
+      "combined_us": 13,
+      "k": 2,
+      "expanded_us": 26,
+      "quantization_step_us": 2,
+      "rounding_standard_us": 0.5773502691896258,
+      "hard_intervals_us": [
+        [
+          97,
+          103
+        ],
+        [
+          101,
+          107
+        ]
+      ]
+    }
+  },
+  "gates": [
+    "Scientific owner/editor approval, licensing and source-depth review where indicated.",
+    "No CMS writes, routes or publication dates until CHWEB CMS acceptance.",
+    "No index unlock, production change or paid keyword metrics."
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "schema_version": "chweb-history-editorial-wave-v1",
+  "as_of": "2026-11-30",
+  "research_base": "c31d9306113a0576ebbac6b61b18ad44f7542904",
+  "time_wave_base": "fc1fbeea14894667e82b9e0d007f5b42e4a7f7e8",
+  "topic": "history",
+  "status": "DRAFTS_NOT_APPROVED_NOT_PUBLISHED",
+  "source_review": {
+    "P01": "ROS design time and replay sections reviewed.",
+    "P05": "Project scope reviewed through exact Jazzy source P24/P25.",
+    "P06": "W3C PROV-DM official text, entities/activities/agents and derivation/revision.",
+    "P07": "RFC 3161 introduction and token fields; update RFC 5816 reviewed; no complete TSA policy assessment.",
+    "P08": "Relevant extracted text in original 1978 paper, printed pp. 559–561; screenshot attempts failed due cache miss; no graphic or full paper review claimed.",
+    "P11": "Publisher abstract only; no detailed transaction algorithm or full-paper claims.",
+    "P02": "Previously reviewed NTP scope; used only as network synchronization reference.",
+    "I09": "Pinned candidate profile §§2–11 re-read; old anchor/migration limitations retained.",
+    "I10": "Previously reviewed candidate memory boundary.",
+    "I12": "Candidate status established in B.1.",
+    "I13": "Pinned delta re-read, open correction proposal.",
+    "I14": "Pinned commit and query re-read, no real writer.",
+    "I16": "Pinned synthetic service design re-read.",
+    "E05": "Public operator report registered B.1; no raw log retrieved.",
+    "I02": "Historical draft reviewed B.1.",
+    "I07": "Pinned Aion128 source re-read."
+  },
+  "supplemental_sources": [
+    {
+      "id": "P24",
+      "title": "rosbag2 Jazzy README",
+      "url": "https://github.com/ros2/rosbag2/blob/12b5e8ba4eb5665501a16f0d9e050552a1149f56/README.md",
+      "repository": "ros2/rosbag2",
+      "ref": "12b5e8ba4eb5665501a16f0d9e050552a1149f56",
+      "path": "README.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Simulation time, playback, multiple bags and QoS configuration. Exact branch snapshot, not tested binary."
+    },
+    {
+      "id": "P25",
+      "title": "rosbag2 SerializedBagMessage",
+      "url": "https://github.com/ros2/rosbag2/blob/12b5e8ba4eb5665501a16f0d9e050552a1149f56/rosbag2_storage/include/rosbag2_storage/serialized_bag_message.hpp",
+      "repository": "ros2/rosbag2",
+      "ref": "12b5e8ba4eb5665501a16f0d9e050552a1149f56",
+      "path": "rosbag2_storage/include/rosbag2_storage/serialized_bag_message.hpp",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "send_timestamp fallback to recv_timestamp; source message acquisition semantics distinct."
+    },
+    {
+      "id": "P26",
+      "title": "RFC 5816 — ESSCertIDv2 Update for RFC 3161",
+      "url": "https://datatracker.ietf.org/doc/html/rfc5816",
+      "review": "OFFICIAL_TEXT_REVIEWED",
+      "note": "Certificate identification update; not complete current TSA implementation policy."
+    },
+    {
+      "id": "I19",
+      "title": "Core-D privacy and threats",
+      "url": "https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/PRIVACY_AND_THREATS.md",
+      "repository": "OpenRGD/openrgd",
+      "ref": "7b15fda5c825f9359ce0045377ec38364de19efb",
+      "path": "contracts/temporal-memory/v0.1.0/PRIVACY_AND_THREATS.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Open governance; availability reported, not attested erasure."
+    },
+    {
+      "id": "I20",
+      "title": "SO-101 evidence registry",
+      "url": "https://github.com/OpenRGD/openrgd.org/blob/bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664/data/research/so101/evidence.json",
+      "repository": "OpenRGD/openrgd.org",
+      "ref": "bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664",
+      "path": "data/research/so101/evidence.json",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Operator-confirmed one non-video 448-sample smoke recording and replay; no raw artifact or quantitative benchmark."
+    }
+  ],
+  "articles": [
+    {
+      "id": "A04",
+      "slug": "robot-event-logging-and-replay",
+      "title": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+      "seo_title": "Robot Event Logging and Replay: ROS 2 and Evidence",
+      "description": "Understand robot event logging and replay, ROS 2 rosbag2 timestamps, acquisition and receipt order, and what reproducible robot evidence requires.",
+      "source_ids": [
+        "P01",
+        "P05",
+        "P24",
+        "P25",
+        "I09",
+        "I10",
+        "I13",
+        "I14",
+        "I16",
+        "I20",
+        "E05"
+      ],
+      "definitions": [
+        "D03",
+        "D06",
+        "D10",
+        "D14"
+      ],
+      "evidence": [
+        "V04",
+        "V07"
+      ],
+      "related": [
+        "A02",
+        "A05",
+        "A08"
+      ],
+      "review_gate": "Reviewed exact Jazzy source; no binary ROS test or physical replay; SO-101 report lacks raw evidence. Validate target release and obtain authorized raw evidence before experiments.",
+      "claims": [
+        {
+          "text": "Different acquisition, send and receive coordinates; Jazzy source fallback",
+          "sources": [
+            "P01",
+            "P24",
+            "P25"
+          ],
+          "status": "PINNED_DOCUMENTATION_AND_SOURCE"
+        },
+        {
+          "text": "SO-101 smoke and N150 diagnostics",
+          "sources": [
+            "I20",
+            "I16",
+            "E05"
+          ],
+          "status": "OPERATOR_REPORTED_AND_CANDIDATE"
+        },
+        {
+          "text": "Chronon, replay and historical writer boundary",
+          "sources": [
+            "I09",
+            "I10",
+            "I13",
+            "I14"
+          ],
+          "status": "CANDIDATE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/robot-event-logging-and-replay",
+      "file": "robot-event-logging-and-replay.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A05",
+      "slug": "temporal-provenance-in-autonomous-systems",
+      "title": "Temporal Provenance in Autonomous Systems",
+      "seo_title": "Temporal Provenance: Event Time, History and Trust",
+      "description": "Explore temporal provenance in autonomous systems: event time, commit time, knowledge time, trusted timestamping, and the proposed Chronograf and Chronon history model.",
+      "source_ids": [
+        "P06",
+        "P07",
+        "P26",
+        "P11",
+        "I09",
+        "I10",
+        "I12",
+        "I13",
+        "I14",
+        "I19"
+      ],
+      "definitions": [
+        "D04",
+        "D05",
+        "D10",
+        "D14",
+        "D16"
+      ],
+      "evidence": [
+        "V04",
+        "V09"
+      ],
+      "related": [
+        "A03",
+        "A04",
+        "A06",
+        "A08"
+      ],
+      "review_gate": "Full database paper review remains open; RFC conceptual scope only; Chronograf, Physics, History and Core-D owner review before stronger claims. No operational authority or privacy claim.",
+      "claims": [
+        {
+          "text": "Provenance and timestamp evidence boundaries",
+          "sources": [
+            "P06",
+            "P07",
+            "P26"
+          ],
+          "status": "EXTERNAL_STANDARD_CONCEPTUAL"
+        },
+        {
+          "text": "Valid vs transaction time",
+          "sources": [
+            "P11"
+          ],
+          "status": "PUBLISHER_ABSTRACT_ONLY"
+        },
+        {
+          "text": "Legacy import, opaque handles, request receipt and privacy",
+          "sources": [
+            "I09",
+            "I10",
+            "I12",
+            "I13",
+            "I14",
+            "I19"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/temporal-provenance-in-autonomous-systems",
+      "file": "temporal-provenance-in-autonomous-systems.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A06",
+      "slug": "causal-ordering-in-multi-robot-systems",
+      "title": "Causal Ordering in Multi-Robot Systems",
+      "seo_title": "Causal Ordering in Robotics: Lamport Clocks and Events",
+      "description": "Learn how logical clocks, partial order and causal graphs help explain distributed robot events, and how Chronograf and Chronon propose to preserve separate orders.",
+      "source_ids": [
+        "P08",
+        "P02",
+        "I02",
+        "I07",
+        "I09",
+        "I14"
+      ],
+      "definitions": [
+        "D04",
+        "D06",
+        "D15"
+      ],
+      "evidence": [
+        "V02",
+        "V04"
+      ],
+      "related": [
+        "A01",
+        "A05"
+      ],
+      "review_gate": "Relevant Lamport original text reviewed; PDF screenshot unavailable, no copied figures. Complete visual/full-text review before claims outside reviewed sections. No deployed swarm or causal inference benchmark.",
+      "claims": [
+        {
+          "text": "Happened-before, Lamport condition and total-order extension",
+          "sources": [
+            "P08"
+          ],
+          "status": "PRIMARY_TEXT_REVIEWED_SECTIONS"
+        },
+        {
+          "text": "Physical time synchronization differs from logical order",
+          "sources": [
+            "P02",
+            "P08"
+          ],
+          "status": "EXTERNAL_METHOD_CONCEPTUAL"
+        },
+        {
+          "text": "Chronon predecessor vs causal parents, legacy anchor incompatibility",
+          "sources": [
+            "I02",
+            "I07",
+            "I09",
+            "I14"
+          ],
+          "status": "HISTORICAL_AND_CANDIDATE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/causal-ordering-in-multi-robot-systems",
+      "file": "causal-ordering-in-multi-robot-systems.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    }
+  ],
+  "fixtures": {
+    "A04": {
+      "clock_domain": "synthetic-shared-ms",
+      "observations": [
+        {
+          "id": "camera-1",
+          "acquisition_ms": 100,
+          "reception_ms": 130,
+          "elapsed_ms": 30
+        },
+        {
+          "id": "imu-1",
+          "acquisition_ms": 110,
+          "reception_ms": 115,
+          "elapsed_ms": 5
+        }
+      ],
+      "acquisition_order": [
+        "camera-1",
+        "imu-1"
+      ],
+      "reception_order": [
+        "imu-1",
+        "camera-1"
+      ]
+    },
+    "A05": {
+      "clock_domain": "synthetic-shared-seconds",
+      "source_claim_s": 0,
+      "source_quality": "UNKNOWN",
+      "import_s": 30,
+      "source_commit_s": 31,
+      "annotations": [
+        {
+          "id": "annotation-v1",
+          "subject": "marker",
+          "event_s": 0,
+          "claimed_knowledge_s": 35,
+          "available_s": 36,
+          "assessment": "marker candidate",
+          "supersedes": null
+        },
+        {
+          "id": "annotation-v2",
+          "subject": "marker",
+          "event_s": 0,
+          "claimed_knowledge_s": 70,
+          "available_s": 72,
+          "assessment": "insufficient evidence",
+          "supersedes": "annotation-v1"
+        }
+      ],
+      "queries": [
+        {
+          "cutoff_s": 60,
+          "expected": "annotation-v1"
+        },
+        {
+          "cutoff_s": 80,
+          "expected": "annotation-v2"
+        }
+      ]
+    },
+    "A06": {
+      "events": [
+        {
+          "id": "a1",
+          "process": "A",
+          "kind": "local",
+          "counter": 1
+        },
+        {
+          "id": "a2",
+          "process": "A",
+          "kind": "send",
+          "message": "m1",
+          "counter": 2
+        },
+        {
+          "id": "b1",
+          "process": "B",
+          "kind": "local",
+          "counter": 1
+        },
+        {
+          "id": "b2",
+          "process": "B",
+          "kind": "receive",
+          "message": "m1",
+          "counter": 3
+        },
+        {
+          "id": "b3",
+          "process": "B",
+          "kind": "local",
+          "counter": 4
+        }
+      ],
+      "edges": [
+        [
+          "a1",
+          "a2"
+        ],
+        [
+          "b1",
+          "b2"
+        ],
+        [
+          "b2",
+          "b3"
+        ],
+        [
+          "a2",
+          "b2"
+        ]
+      ],
+      "total_orders": [
+        [
+          "a1",
+          "b1",
+          "a2",
+          "b2",
+          "b3"
+        ],
+        [
+          "a1",
+          "a2",
+          "b1",
+          "b2",
+          "b3"
+        ]
+      ],
+      "invalid_order": [
+        "a1",
+        "b1",
+        "b2",
+        "a2",
+        "b3"
+      ]
+    }
+  },
+  "gates": [
+    "Scientific and editorial owner review; source rights and full-paper review where needed.",
+    "No CMS writes, public routes, dates or author attribution until publication acceptance.",
+    "No index unlock, domain cutover or paid keyword metrics."
+  ]
+}
