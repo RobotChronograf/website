@@ -8,7 +8,7 @@ export default function TemporalFragmentation(){
                 <span className="text-indigo-200">The Robot Galactic Clock (RGC)</span> proposes a shared representation of these different temporal regimes for embodied AI.
             </p>
             <div className="flex justify-center gap-4">
-                <span className="px-4 py-2 bg-white/5 rounded text-xs text-slate-500">Concept &amp; architecture: Pasquale Ranieri</span>
+                <a href="/authors/pasquale-ranieri" className="px-4 py-2 bg-white/5 rounded text-xs text-indigo-300 underline underline-offset-4">Historical concept &amp; architecture: Pasquale Ranieri</a>
             </div>
         </div>
     </section>
