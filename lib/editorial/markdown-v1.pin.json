@@ -1,0 +1,9 @@
+{
+  "owner": "italiarobotica/italiarobotica",
+  "commit": "388344a7452d1d39bd0aa1d4b5e97f9deea1d2c5",
+  "path": "lib/editorial/markdown-v1.mjs",
+  "git_blob_sha1": "b7400e137f4f1459cb3c6bcff68767a6df4da012",
+  "version": "markdown_v1-renderer-1",
+  "distribution": "PINNED_IDENTICAL_SOURCE_NO_RUNTIME_FETCH",
+  "approval": "CANDIDATE_CMS_PR_10"
+}
