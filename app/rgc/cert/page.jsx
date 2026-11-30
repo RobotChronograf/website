@@ -1,7 +1,7 @@
 import {parseInspection,hex} from '../../../lib/temporal/demo.mjs'
 import SiteNav from '../../../components/SiteNav'
 import SiteFooter from '../../../components/SiteFooter'
-export const metadata={title:'Unsigned RGC snapshot inspection'}
+export const metadata={title:'Unsigned RGC snapshot inspection',robots:{index:false,follow:false}}
 export default async function Inspect({searchParams}){
   const data=parseInspection(await searchParams)
   return <><SiteNav/><main id="main-content" className="max-w-3xl mx-auto py-16 px-6"><p className="text-xs uppercase tracking-widest text-amber-300">UNVERIFIED · no certificate</p><h1 className="text-4xl mt-4">RGC snapshot inspection</h1><p className="text-slate-400 mt-4">Values come from the URL, not a verified time authority. No signature, physical observation or trusted timestamp is established.</p>
