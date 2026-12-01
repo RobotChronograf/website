@@ -1,0 +1,3 @@
+# CHWEB-0.4B.4B — Secure consumer transport candidate
+
+Companion CMS [PR #11](https://github.com/italiarobotica/italiarobotica/pull/11). Fixed HTTPS origin and path, explicit list/get mapping, no caller-selected scope, no redirects, no cache, bounded request timeout and generic errors. Only a separate owner-provisioned 256-bit bearer token is needed; no Supabase key. Tests use synthetic fixtures and tokens, no actual network. The disconnected server provider is intentionally unchanged. Do not configure token or wire transport until CMS snapshot SQL, authenticated QA, owner approval, gateway rate limits and credential lifecycle are accepted. No publication or indexing.
