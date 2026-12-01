@@ -1,1 +1,1 @@
-module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx}'],theme:{extend:{fontFamily:{serif:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}},plugins:[]}
+module.exports={content:['./app/**/*.{js,jsx}','./components/**/*.{js,jsx,mjs}','./lib/editorial/markdown-v1.mjs'],theme:{extend:{fontFamily:{serif:['"Playfair Display"','serif'],sans:['Inter','sans-serif']}}},plugins:[]}

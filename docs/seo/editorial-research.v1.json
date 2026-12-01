@@ -1,0 +1,1248 @@
+{
+  "schema_version": "chweb-editorial-research-v1",
+  "as_of": "2026-11-30",
+  "site": "robotchronograf",
+  "status": "RESEARCH_CANDIDATE_NOT_PUBLICATION",
+  "scope": "Editorial references only; no new normative definitions, CMS schema, routes, drafts, authority or claims of deployed capability.",
+  "keyword_policy": {
+    "status": "UNMEASURED",
+    "market": "US",
+    "language": "en",
+    "basis": "Qualitative technical search intent, public primary-source discovery; no paid volume/difficulty lookup, no Chronograf GSC data.",
+    "review": "Validate with authorized keyword metrics or GSC after property setup; avoid duplicate OpenRGD intents."
+  },
+  "sources": [
+    {
+      "id": "I01",
+      "kind": "HISTORICAL_DRAFT",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/layers/time_kernel.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/layers/time_kernel.rcg",
+      "review": "source_reviewed",
+      "note": "v0.2.0 TimeAtom, uncertainty, barcode; declared precision and defaults are not metrology."
+    },
+    {
+      "id": "I02",
+      "kind": "HISTORICAL_DRAFT",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/layers/time_channels.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/layers/time_channels.rcg",
+      "review": "source_reviewed",
+      "note": "Chronos/Kairos/Aion/Metachronos/Eschaton channel taxonomy; not measured scheduling."
+    },
+    {
+      "id": "I03",
+      "kind": "HISTORICAL_DRAFT",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/layers/time_topology.rcg",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/layers/time_topology.rcg",
+      "review": "source_reviewed",
+      "note": "Proposed loop topology; no runtime timing guarantee."
+    },
+    {
+      "id": "I04",
+      "kind": "SOURCE_IMPLEMENTATION",
+      "repository": "RobotChronograf/chronograf-spec",
+      "ref": "423c5d7a5b0ba645de6703c5789646eeb9186002",
+      "path": "spec/chronograf/tools/validate_chronograf.py",
+      "url": "https://github.com/RobotChronograf/chronograf-spec/blob/423c5d7a5b0ba645de6703c5789646eeb9186002/spec/chronograf/tools/validate_chronograf.py",
+      "review": "source_reviewed",
+      "note": "Manifest integrity, bounds and consistency checks; not executed here or a clock calibration."
+    },
+    {
+      "id": "I05",
+      "kind": "SOURCE_IMPLEMENTATION",
+      "repository": "RobotChronograf/chronograf",
+      "ref": "80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5",
+      "path": "src/robotchronograf/sync.py",
+      "url": "https://github.com/RobotChronograf/chronograf/blob/80dc9cc3dd0cf16a94a0c6b08ce4c8c5a37ae6b5/src/robotchronograf/sync.py",
+      "review": "source_reviewed",
+      "note": "Manifest hash update script, not network clock discipline."
+    },
+    {
+      "id": "I06",
+      "kind": "LEGACY_IMPLEMENTATION",
+      "repository": "RGD-Physics/kernel",
+      "ref": "265d79839fc3f86b4290f65597be38d40e86d97d",
+      "path": "src/rgd_physics/chronon/interfaces.py",
+      "url": "https://github.com/RGD-Physics/kernel/blob/265d79839fc3f86b4290f65597be38d40e86d97d/src/rgd_physics/chronon/interfaces.py",
+      "review": "source_reviewed",
+      "note": "64-bit anchor described as timestamp/entity combination; conflicts with candidate opaque anchor semantics."
+    },
+    {
+      "id": "I07",
+      "kind": "LEGACY_IMPLEMENTATION",
+      "repository": "RGD-Physics/kernel",
+      "ref": "265d79839fc3f86b4290f65597be38d40e86d97d",
+      "path": "src/rgd_physics/chronon/aions/v128.py",
+      "url": "https://github.com/RGD-Physics/kernel/blob/265d79839fc3f86b4290f65597be38d40e86d97d/src/rgd_physics/chronon/aions/v128.py",
+      "review": "source_reviewed",
+      "note": "Aion128 extracts upper 32 bits of header; do not claim every legacy isotope supports AnchorRef64."
+    },
+    {
+      "id": "I08",
+      "kind": "LEGACY_IMPLEMENTATION",
+      "repository": "RGD-Physics/hyperkernel",
+      "ref": "8a6d6dbf0f533e2ed2cd1eb966e680920d999703",
+      "path": "src/rgd_hyper/aions/vector.py",
+      "url": "https://github.com/RGD-Physics/hyperkernel/blob/8a6d6dbf0f533e2ed2cd1eb966e680920d999703/src/rgd_hyper/aions/vector.py",
+      "review": "source_reviewed",
+      "note": "Vector container docstring describes 512 dimensions; inspected class converts input array, does not enforce full semantic-vector conformance."
+    },
+    {
+      "id": "I09",
+      "kind": "CANDIDATE_ON_MAIN",
+      "repository": "OpenRGD/openrgd",
+      "ref": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+      "path": "contracts/agent/v0.1.0/contracts/00_TEMPORAL_CHRONON_PROFILE.md",
+      "url": "https://github.com/OpenRGD/openrgd/blob/afe1a831b950a4e6560f0285a0103fc4eaa343b7/contracts/agent/v0.1.0/contracts/00_TEMPORAL_CHRONON_PROFILE.md",
+      "review": "source_reviewed",
+      "note": "Formalization Candidate; ownership, TimeAtom/ClockDomainRef, opaque AnchorRef64, Chronon, Aion and memory; section 11 subject to proposed correction."
+    },
+    {
+      "id": "I10",
+      "kind": "CANDIDATE_ON_MAIN",
+      "repository": "OpenRGD/openrgd",
+      "ref": "afe1a831b950a4e6560f0285a0103fc4eaa343b7",
+      "path": "contracts/agent/v0.1.0/contracts/03_CHRONON_MEMORY_CONTRACT.md",
+      "url": "https://github.com/OpenRGD/openrgd/blob/afe1a831b950a4e6560f0285a0103fc4eaa343b7/contracts/agent/v0.1.0/contracts/03_CHRONON_MEMORY_CONTRACT.md",
+      "review": "source_reviewed",
+      "note": "Canonical history versus derived memory, synthetic provenance, unresolved legal erasure."
+    },
+    {
+      "id": "I11",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/openrgd",
+      "ref": "fa5e8ff713a28b69b7d39b2c18e8c9e0f6c72ee0",
+      "path": "contracts/identity/v0.1.0/README.md",
+      "url": "https://github.com/OpenRGD/openrgd/blob/fa5e8ff713a28b69b7d39b2c18e8c9e0f6c72ee0/contracts/identity/v0.1.0/README.md",
+      "review": "source_reviewed",
+      "note": "Core-C PR #13, seven record types, identity and lifecycle claims separate from trusted issuance."
+    },
+    {
+      "id": "I12",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/openrgd",
+      "ref": "7b15fda5c825f9359ce0045377ec38364de19efb",
+      "path": "contracts/temporal-memory/v0.1.0/STATUS.json",
+      "url": "https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/STATUS.json",
+      "review": "source_reviewed",
+      "note": "Core-D PR #14 not normative, accepted or runtime implemented; authority not provided."
+    },
+    {
+      "id": "I13",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/openrgd",
+      "ref": "7b15fda5c825f9359ce0045377ec38364de19efb",
+      "path": "contracts/temporal-memory/v0.1.0/TEMPORAL_DELTA.md",
+      "url": "https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/TEMPORAL_DELTA.md",
+      "review": "source_reviewed",
+      "note": "Legacy event assertion distinct from measured import anchor and later knowledge time."
+    },
+    {
+      "id": "I14",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/openrgd",
+      "ref": "7b15fda5c825f9359ce0045377ec38364de19efb",
+      "path": "contracts/temporal-memory/v0.1.0/COMMIT_AND_QUERY.md",
+      "url": "https://github.com/OpenRGD/openrgd/blob/7b15fda5c825f9359ce0045377ec38364de19efb/contracts/temporal-memory/v0.1.0/COMMIT_AND_QUERY.md",
+      "review": "source_reviewed",
+      "note": "Separate History authority, idempotency, ambiguous ACK and bitemporal projections."
+    },
+    {
+      "id": "I15",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "3b78e835ca963ea80ee20885d3552e5f200c2b99",
+      "path": "docs/COG-CORE-D.md",
+      "url": "https://github.com/OpenRGD/rgd-cognition/blob/3b78e835ca963ea80ee20885d3552e5f200c2b99/docs/COG-CORE-D.md",
+      "review": "source_reviewed",
+      "note": "COG PR #7 synthetic read-only projection; History boundary remains disconnected (PR evidence reviewed)."
+    },
+    {
+      "id": "I16",
+      "kind": "OPEN_PR_CANDIDATE",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "2612703c7a13efc474dab376c9fa689662183c25",
+      "path": "docs/COG-RUNTIME-01C.md",
+      "url": "https://github.com/OpenRGD/rgd-cognition/blob/2612703c7a13efc474dab376c9fa689662183c25/docs/COG-RUNTIME-01C.md",
+      "review": "source_reviewed",
+      "note": "Finite non-actuating service; real monotonic scheduling, synthetic source timestamps, local diagnostics not history."
+    },
+    {
+      "id": "I17",
+      "kind": "RESEARCH_HYPOTHESES",
+      "repository": "OpenRGD/openrgd.org",
+      "ref": "bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664",
+      "path": "data/research/theses/registry.v1.json",
+      "url": "https://github.com/OpenRGD/openrgd.org/blob/bcfafbe83ce8be27aadc3ed7a90fd1f7ea87f664/data/research/theses/registry.v1.json",
+      "review": "source_reviewed",
+      "note": "T06/T07/T08/T09: distinct history/memory, life continuity, reinterpretation and bitemporal evidence; hypotheses, not findings."
+    },
+    {
+      "id": "I18",
+      "kind": "HISTORICAL_DEMO",
+      "repository": "RobotChronograf/website",
+      "ref": "c0bacb27d76e033c86c38b6c1eade829d0d417ea",
+      "path": "lib/temporal/demo.mjs",
+      "url": "https://github.com/RobotChronograf/website/blob/c0bacb27d76e033c86c38b6c1eade829d0d417ea/lib/temporal/demo.mjs",
+      "review": "source_reviewed",
+      "note": "Browser epoch/XOR/8-byte illustrative snapshot; no signature, no certified clock; legacy inspection omits subtick."
+    },
+    {
+      "id": "E01",
+      "kind": "CI_RESULT",
+      "repository": "OpenRGD/openrgd",
+      "ref": "fa5e8ff713a28b69b7d39b2c18e8c9e0f6c72ee0",
+      "url": "https://github.com/OpenRGD/openrgd/actions/runs/41288494993",
+      "review": "exact_head_success_verified",
+      "note": "Core-C exact-head CI success; PR reports 93 distinct identity/parser cases; no real enrollment."
+    },
+    {
+      "id": "E02",
+      "kind": "CI_RESULT",
+      "repository": "OpenRGD/openrgd",
+      "ref": "7b15fda5c825f9359ce0045377ec38364de19efb",
+      "url": "https://github.com/OpenRGD/openrgd/actions/runs/41352618059",
+      "review": "exact_head_success_verified",
+      "note": "Core-D exact-head CI success; PR reports 67 distinct new candidate cases and unchanged compatibility suites; no writer."
+    },
+    {
+      "id": "E03",
+      "kind": "CI_RESULT",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "3b78e835ca963ea80ee20885d3552e5f200c2b99",
+      "url": "https://github.com/OpenRGD/rgd-cognition/actions/runs/41363469534",
+      "review": "exact_head_success_verified",
+      "note": "COG-Core-D exact-head CI success; PR reports 18 new consumer tests and 379 across five suites; synthetic/read-only."
+    },
+    {
+      "id": "E04",
+      "kind": "CI_RESULT",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "2612703c7a13efc474dab376c9fa689662183c25",
+      "url": "https://github.com/OpenRGD/rgd-cognition/actions/runs/45992038098",
+      "review": "exact_head_success_verified",
+      "note": "Ubuntu 22.04 actual systemd CI, synthetic service and fixed scope. PR reports 15 OS probe checks."
+    },
+    {
+      "id": "E05",
+      "kind": "OPERATOR_REPORTED_EVIDENCE",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "2612703c7a13efc474dab376c9fa689662183c25",
+      "url": "https://github.com/OpenRGD/rgd-cognition/pull/16#issuecomment-7259517099",
+      "review": "public_report_reviewed_raw_not_retrieved",
+      "note": "Eight-hour N150 operator-supplied logs; public report reviewed, not independently attested; full raw log not published."
+    },
+    {
+      "id": "E06",
+      "kind": "OPERATOR_REPORTED_EVIDENCE",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "2612703c7a13efc474dab376c9fa689662183c25",
+      "url": "https://github.com/OpenRGD/rgd-cognition/pull/16#issuecomment-7259794370",
+      "review": "public_report_reviewed_raw_not_retrieved",
+      "note": "Scoped final acceptance and same-artifact A/B/A rollback; independent review and sustained burst/load remain open."
+    },
+    {
+      "id": "P01",
+      "kind": "EXTERNAL_TECHNICAL_PRIMARY",
+      "title": "ROS 2 design — Clock and Time",
+      "url": "https://design.ros2.org/articles/clock_and_time.html",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "System/steady/ROS time; jumps and simulated time. Check target ROS version before implementation advice."
+    },
+    {
+      "id": "P02",
+      "kind": "EXTERNAL_STANDARD",
+      "title": "IETF RFC 5905 — Network Time Protocol v4",
+      "url": "https://datatracker.ietf.org/doc/html/rfc5905",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Protocol and algorithms; observe listed updates/errata; no guarantee of particular robot accuracy."
+    },
+    {
+      "id": "P03",
+      "kind": "EXTERNAL_TECHNICAL_PRIMARY",
+      "title": "Linux man-pages — clock_gettime(3)",
+      "url": "https://man7.org/linux/man-pages/man3/clock_gettime.3.html",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Clock resolution and behavior of realtime/monotonic clocks."
+    },
+    {
+      "id": "P04",
+      "kind": "EXTERNAL_STANDARD",
+      "title": "JCGM/BIPM — GUM and VIM publications",
+      "url": "https://www.bipm.org/en/committees/jc/jcgm/publications",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Official metrology publication catalogue; GUM and VIM full text must be consulted before quantitative uncertainty derivations."
+    },
+    {
+      "id": "P05",
+      "kind": "EXTERNAL_TECHNICAL_PRIMARY",
+      "title": "ROS 2 rosbag2 project",
+      "url": "https://github.com/ros2/rosbag2",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Recording and replay software; review exact release and storage/time semantics before code tutorial."
+    },
+    {
+      "id": "P06",
+      "kind": "EXTERNAL_STANDARD",
+      "title": "W3C PROV-DM",
+      "url": "https://www.w3.org/TR/prov-dm/",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Entities, activities, agents and provenance; representation does not authenticate source."
+    },
+    {
+      "id": "P07",
+      "kind": "EXTERNAL_STANDARD",
+      "title": "IETF RFC 3161 — Time-Stamp Protocol",
+      "url": "https://www.rfc-editor.org/info/rfc3161/",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Trusted timestamping protocol, not a sensor-observation attestation; check updates before implementation."
+    },
+    {
+      "id": "P08",
+      "kind": "EXTERNAL_RESEARCH_PRIMARY",
+      "title": "Lamport (1978) — Time, Clocks, and the Ordering of Events in a Distributed System",
+      "url": "https://lamport.org/pubs/time-clocks.pdf",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Original paper, DOI 10.1145/359545.359563; bibliographic record/abstract reviewed; full-text review required before detailed claims."
+    },
+    {
+      "id": "P09",
+      "kind": "EXTERNAL_RESEARCH_PRIMARY",
+      "title": "Black, Galliker & Levine (NeurIPS 2025) — Real-Time Execution of Action Chunking Flow Policies",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/hash/300ccb2187dedd4edcc07f7e76d8e553-Abstract-Conference.html",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Abstract describes asynchronous action chunking and inference delay; reported paper results are not OpenRGD measurements."
+    },
+    {
+      "id": "P10",
+      "kind": "EXTERNAL_RESEARCH_PRIMARY",
+      "title": "Peller-Konrad et al. (2023) — A memory system of a robot cognitive architecture and its implementation in ArmarX",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0921889023000544",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "DOI 10.1016/j.robot.2023.104415; abstract reviewed; prior implementation distinct from OpenRGD."
+    },
+    {
+      "id": "P11",
+      "kind": "EXTERNAL_RESEARCH_PRIMARY",
+      "title": "Torp, Jensen & Snodgrass — Effective Timestamping in Databases",
+      "url": "https://www.vldb.org/vldb_journal/index.php/component/article_manager/article/685",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Publisher abstract: valid time and transaction time, commit-time semantics; do not equate source assertion and commit time."
+    },
+    {
+      "id": "P12",
+      "kind": "EXTERNAL_STANDARD",
+      "title": "W3C PROV-O",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "OWL2 representation of provenance; not an identity issuance or authentication standard."
+    },
+    {
+      "id": "P13",
+      "kind": "EXTERNAL_RESEARCH_PRIMARY",
+      "title": "Wang et al. (ICLR 2026) — Real-Time Robot Execution with Masked Action Chunking",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/c35834443b7881e782e52b3519fe27c7-Abstract-Conference.html",
+      "review": "official_page_or_abstract_reviewed",
+      "note": "Abstract describes asynchronous perception/action mismatch; not proof of Chronograf runtime."
+    }
+  ],
+  "glossary": [
+    {
+      "id": "D01",
+      "name": "ClockDomainRef",
+      "owner": "Chronograf / Core temporal profile",
+      "maturity": "CANDIDATE",
+      "definition": "Identifies a clock instance, kind, epoch, timescale and optional boot/parent references.",
+      "sources": [
+        "I09",
+        "P01"
+      ],
+      "limit": "No verified domain enrollment or cross-clock alignment is implied."
+    },
+    {
+      "id": "D02",
+      "name": "TimeAtom",
+      "owner": "Chronograf",
+      "maturity": "HISTORICAL_DRAFT",
+      "definition": "Structured time coordinate with seconds, fractional ticks, resolution, timescale, uncertainty, sync class and reference chain.",
+      "sources": [
+        "I01",
+        "I09"
+      ],
+      "limit": "Representational granularity does not establish accuracy; domain required when ambiguous."
+    },
+    {
+      "id": "D03",
+      "name": "Temporal Barcode",
+      "owner": "Chronograf",
+      "maturity": "HISTORICAL_DRAFT",
+      "definition": "Time-aware event envelope with TimeAtom, channel, loop, domain and kind; optional references.",
+      "sources": [
+        "I01",
+        "I09"
+      ],
+      "limit": "Not a synonym for the website QR or RGC-16 timeword."
+    },
+    {
+      "id": "D04",
+      "name": "ChronografAnchorRef64",
+      "owner": "Chronograf / RGD-Physics convergence",
+      "maturity": "CANDIDATE",
+      "definition": "Namespaced opaque uint64 handle and TimeAtom SHA-256 commitment; handle zero invalid.",
+      "sources": [
+        "I09",
+        "I13"
+      ],
+      "limit": "Not a timestamp; comparison across namespaces does not prove time order; legacy binary compatibility unresolved."
+    },
+    {
+      "id": "D05",
+      "name": "AnchorRecord",
+      "owner": "Chronograf",
+      "maturity": "CANDIDATE",
+      "definition": "Proposed record binds anchor reference, clock domain, TimeAtom, issuance chain, causal parents and integrity.",
+      "sources": [
+        "I09",
+        "I13"
+      ],
+      "limit": "No actual issued production anchor or signed proof established."
+    },
+    {
+      "id": "D06",
+      "name": "Chronon",
+      "owner": "RGD-Physics / History",
+      "maturity": "CANDIDATE",
+      "definition": "Proposed immutable historical envelope anchored to time, containing identity, state/metric/laws, payload/facets and causal/predecessor links.",
+      "sources": [
+        "I09",
+        "I10",
+        "I14"
+      ],
+      "limit": "Legacy packed classes do not prove canonical ledger persistence."
+    },
+    {
+      "id": "D07",
+      "name": "Aion (payload) / AION (channel layer)",
+      "owner": "RGD-Physics / Chronograf respectively",
+      "maturity": "CONFLICT_TO_RECONCILE",
+      "definition": "Disambiguate proposed Chronon payload/isotope from Chronograf collective/relational time-layer vocabulary.",
+      "sources": [
+        "I02",
+        "I06",
+        "I07",
+        "I09"
+      ],
+      "limit": "Legacy Aion128 has no separate payload; do not collapse all layouts or silently change wire compatibility."
+    },
+    {
+      "id": "D08",
+      "name": "HyperAion",
+      "owner": "RGD-Physics HyperKernel",
+      "maturity": "LEGACY_IMPLEMENTATION",
+      "definition": "Vector container prototype; 512 Float32 dimensions are described as intended semantics.",
+      "sources": [
+        "I08",
+        "I09"
+      ],
+      "limit": "No enforced full encoder, cognition authority or demonstrated will/ethics."
+    },
+    {
+      "id": "D09",
+      "name": "RGC-16 / .rcg",
+      "owner": "Chronograf website / spec",
+      "maturity": "HISTORICAL_DEMO",
+      "definition": "RGC-16 is the historical XOR-derived 16-bit demo word; .rcg is the specification file extension.",
+      "sources": [
+        "I01",
+        "I18"
+      ],
+      "limit": "No cryptographic attestation; legacy inspection omits subtick. Naming history requires owner review before branding claims."
+    },
+    {
+      "id": "D10",
+      "name": "HistoryCommitRequest / Receipt",
+      "owner": "History / Core-D",
+      "maturity": "CANDIDATE",
+      "definition": "Separate request and durable authenticated writer receipt; stable idempotency; ambiguous ACK is NOT_CONFIRMED.",
+      "sources": [
+        "I12",
+        "I14"
+      ],
+      "limit": "Real writer, issuer, protocol and receipt authority not provided."
+    },
+    {
+      "id": "D11",
+      "name": "Memory projection",
+      "owner": "Core-D / COG",
+      "maturity": "CANDIDATE",
+      "definition": "Revisable derived memory over available historical evidence; revisions link to source and superseded projection.",
+      "sources": [
+        "I10",
+        "I14",
+        "I15",
+        "P10"
+      ],
+      "limit": "No live durable Memory or reindex/recovery proof; privacy may limit availability."
+    },
+    {
+      "id": "D12",
+      "name": "Oneiric review",
+      "owner": "Core-D / COG",
+      "maturity": "CANDIDATE",
+      "definition": "Bounded synthetic reconsideration of evidence or proposals; may refute, but does not certify physical observations.",
+      "sources": [
+        "I10",
+        "I12",
+        "I15",
+        "E03"
+      ],
+      "limit": "No claim of consciousness, dreams as observed fact or persisted lessons."
+    },
+    {
+      "id": "D13",
+      "name": "Life / Agent / Robot / Runtime",
+      "owner": "Core-C / external Identity authority",
+      "maturity": "CANDIDATE",
+      "definition": "Durable experiential life, software agent, physical enrollment and runtime instance are distinct record roles.",
+      "sources": [
+        "I11",
+        "E01"
+      ],
+      "limit": "Reboot, restore, migration and fork differ; record validity does not establish continuity."
+    },
+    {
+      "id": "D14",
+      "name": "HistoricalTimeAssertion / ImportAnchorEvidence",
+      "owner": "Core-D",
+      "maturity": "CANDIDATE",
+      "definition": "Legacy source event time is a claim; current import measurement is separately anchored; knowledge time is separately recorded.",
+      "sources": [
+        "I12",
+        "I13",
+        "I14",
+        "P11"
+      ],
+      "limit": "Do not backdate a Chronograf measurement. Proposed correction not applied to main v0.1 profile."
+    },
+    {
+      "id": "D15",
+      "name": "Chronology / causality",
+      "owner": "Chronograf / RGD-Physics / History",
+      "maturity": "CANDIDATE",
+      "definition": "Separate local append predecessor from semantic/physical causal-parent DAG; timestamps alone do not prove causation.",
+      "sources": [
+        "I09",
+        "I14",
+        "P08"
+      ],
+      "limit": "Logical order is not synchronized wall time or physical causal proof."
+    },
+    {
+      "id": "D16",
+      "name": "EvidenceAvailability",
+      "owner": "Core-D",
+      "maturity": "CANDIDATE",
+      "definition": "Availability status is a reported record about underlying evidence, including redacted/erased states.",
+      "sources": [
+        "I12",
+        "I14"
+      ],
+      "limit": "No attested deletion, unrestricted retention or legal compliance guarantee."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "V01",
+      "classification": "SOURCE_REVIEW",
+      "sources": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05"
+      ],
+      "claim": "Historical draft specifies TimeAtom, channels, topology and manifest checks; source tooling exists.",
+      "limit": "Validator was not executed in this increment; no traceable clock-accuracy measurement, synchronization certificate or production anchor service."
+    },
+    {
+      "id": "V02",
+      "classification": "SOURCE_REVIEW",
+      "sources": [
+        "I06",
+        "I07",
+        "I08",
+        "I09"
+      ],
+      "claim": "Historical packed implementations and opaque-handle candidate coexist.",
+      "limit": "Aion128 extracts 32-bit timestamp; do not claim cross-isotope binary conformance; versioned codec migration required."
+    },
+    {
+      "id": "V03",
+      "classification": "CI_SYNTHETIC",
+      "sources": [
+        "I11",
+        "E01"
+      ],
+      "claim": "Core-C exact-head CI SUCCESS; PR reports 93 distinct identity/parser cases.",
+      "limit": "Not issuer authentication, verified enrollment or actual restore/fork acceptance."
+    },
+    {
+      "id": "V04",
+      "classification": "CI_SYNTHETIC",
+      "sources": [
+        "I12",
+        "I13",
+        "I14",
+        "E02"
+      ],
+      "claim": "Core-D exact-head CI SUCCESS; PR reports 67 new distinct candidate cases; 516 total across six suites, not all new.",
+      "limit": "Mock Chronograf/writer; no real History commit, receipt, bitemporal DB or deletion."
+    },
+    {
+      "id": "V05",
+      "classification": "CI_SYNTHETIC",
+      "sources": [
+        "I15",
+        "E03"
+      ],
+      "claim": "COG-Core-D exact-head CI SUCCESS; PR reports 18 new producer/consumer cases, 379 distinct across five suites.",
+      "limit": "Synthetic read-only outputs; History BLOCKED_NOT_CONNECTED. Core-D original consumer pin differs; no silent ABI acceptance."
+    },
+    {
+      "id": "V06",
+      "classification": "CI_REAL_OS_SYNTHETIC_WORKLOAD",
+      "sources": [
+        "I16",
+        "E04"
+      ],
+      "claim": "Actual Ubuntu 22.04 systemd isolation run succeeded; PR reports all 15 OS probes passed.",
+      "limit": "Fixed synthetic workload, not N150, physical robot, live provider, clock certification or generic sandbox proof."
+    },
+    {
+      "id": "V07",
+      "classification": "OPERATOR_REPORTED_HOST",
+      "sources": [
+        "E05",
+        "E06"
+      ],
+      "claim": "29 Nov 2026 public report: N150 8h, 287999/288000 nominal slots, all generated processed, 8/8 admitted workers completed/reaped, 16/16 checks; sampled cgroup peak 18.35 MiB and average sampled CPU 0.407 core. Same-artifact rollback reported PASS.",
+      "limit": "Raw log not retrieved in this audit; public report cites digest 934da80dd5951732dd5e6159530850d9b33e01b531893110b4d79e217f595ed7. Operator-reported, no independent host attestation. Quota exhausted early; not 8h inference, live sensor, History, actuation, burst performance or production acceptance."
+    },
+    {
+      "id": "V08",
+      "classification": "DEMO_SOURCE",
+      "sources": [
+        "I18"
+      ],
+      "claim": "Historical web demo computes an unsigned XOR word and bounded inspection.",
+      "limit": "Not synchronization, cryptographic certificate, high-resolution measured clock or attestation."
+    },
+    {
+      "id": "V09",
+      "classification": "HYPOTHESIS",
+      "sources": [
+        "I17"
+      ],
+      "claim": "T06/T07/T08/T09 establish research questions and falsification criteria.",
+      "limit": "Not scientific findings; actual ledger, retention, recovery and identity experiments required."
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "C01",
+      "sources": [
+        "I06",
+        "I07",
+        "I09"
+      ],
+      "issue": "Legacy anchors described/extracted as timestamps versus opaque namespaced uint64 candidate.",
+      "disposition": "OPEN_OWNER_REVIEW",
+      "action": "Versioned codec and cross-isotope migration; never claim backward compatibility without test."
+    },
+    {
+      "id": "C02",
+      "sources": [
+        "I09",
+        "I13"
+      ],
+      "issue": "Agent v0.1 §11 historical migration suggests TimeAtom from old timestamp; Core-D proposes source assertion plus actual import-time anchor.",
+      "disposition": "OPEN_OWNER_REVIEW",
+      "action": "Use Core-D as labeled correction candidate, not existing normative rule."
+    },
+    {
+      "id": "C03",
+      "sources": [
+        "I01",
+        "I04",
+        "I05"
+      ],
+      "issue": "Representable tick granularity and default uncertainty versus actual measured accuracy; sync.py updates manifest hashes, not network clocks.",
+      "disposition": "EDITORIAL_BOUNDARY",
+      "action": "Require calibrated measurement and uncertainty budget before accuracy claims."
+    },
+    {
+      "id": "C04",
+      "sources": [
+        "I02",
+        "I07",
+        "I08",
+        "I09"
+      ],
+      "issue": "Aion layer vs payload vs HyperAion; legacy formats not identical.",
+      "disposition": "OPEN_OWNER_REVIEW",
+      "action": "Keep qualified terms; do not invent a normative ontology or encoding."
+    },
+    {
+      "id": "C05",
+      "sources": [
+        "I10",
+        "I12",
+        "I14",
+        "I15"
+      ],
+      "issue": "Chronon append-only semantics versus privacy and actual external writer absence.",
+      "disposition": "OPEN_OWNER_REVIEW",
+      "action": "No durable history claim; availability status not deletion proof; verify authority/retention."
+    },
+    {
+      "id": "C06",
+      "sources": [
+        "I12",
+        "I15",
+        "E02",
+        "E03"
+      ],
+      "issue": "Core-D original COG adapter pin differs from later COG #7 conformance.",
+      "disposition": "OPEN_OWNER_REVIEW",
+      "action": "Keep independent evidence scoped to exact heads; no implicit promotion."
+    },
+    {
+      "id": "C07",
+      "sources": [
+        "I18",
+        "I01"
+      ],
+      "issue": "RGC-16 demo and .rcg spec/Temporal Barcode are not interchangeable.",
+      "disposition": "EDITORIAL_BOUNDARY",
+      "action": "Explicit unsigned demo; naming rights and historical manuals review before final architecture article."
+    }
+  ],
+  "articles": [
+    {
+      "id": "A01",
+      "slug": "time-synchronization-in-robotics",
+      "topic": "time",
+      "title": "Time Synchronization in Robotics: Clock Domains, Offset and Uncertainty",
+      "primary_keyword": "time synchronization in robotics",
+      "secondary_keywords": [
+        "robot clock synchronization",
+        "ROS 2 time synchronization",
+        "NTP vs PTP robotics"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P01",
+        "P02",
+        "I01",
+        "I03",
+        "I09"
+      ],
+      "terms": [
+        "D01",
+        "D02"
+      ],
+      "evidence": [
+        "V01"
+      ],
+      "question": "How do measurements from independent clocks become comparable?",
+      "contribution": "Clock domain, synchronization, offset/drift/jitter and uncertainty; distinguish scheduling deadlines from timestamps.",
+      "gate": "Verify current IEEE 1588/PTP source before comparison; no Paky timing accuracy until calibrated measurement; use synthetic numerical examples.",
+      "related": [
+        "A02",
+        "A03",
+        "A06"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/time-synchronization-in-robotics"
+    },
+    {
+      "id": "A02",
+      "slug": "monotonic-vs-wall-clock-in-robotics",
+      "topic": "time",
+      "title": "Monotonic vs Wall Clock in Robotics",
+      "primary_keyword": "monotonic vs wall clock",
+      "secondary_keywords": [
+        "monotonic clock robotics",
+        "ROS time vs steady time",
+        "clock_gettime robotics"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P01",
+        "P03",
+        "I09",
+        "I16",
+        "E04"
+      ],
+      "terms": [
+        "D01",
+        "D02",
+        "D14"
+      ],
+      "evidence": [
+        "V06"
+      ],
+      "question": "Which clock should measure timeouts versus record a date?",
+      "contribution": "Worked clock-jump scenario; explain boot-scoped elapsed time and COG monotonic session clock.",
+      "gate": "Version-specific OS/ROS semantics and code example test; no assumption of globally comparable monotonic counters.",
+      "related": [
+        "A01",
+        "A04",
+        "A07"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/monotonic-vs-wall-clock-in-robotics"
+    },
+    {
+      "id": "A03",
+      "slug": "timestamp-uncertainty-in-robotics",
+      "topic": "time",
+      "title": "Timestamp Uncertainty in Robotics: Resolution Is Not Accuracy",
+      "primary_keyword": "timestamp uncertainty in robotics",
+      "secondary_keywords": [
+        "timestamp accuracy vs precision",
+        "clock drift and jitter",
+        "time measurement uncertainty"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P04",
+        "P03",
+        "P02",
+        "I01",
+        "I09"
+      ],
+      "terms": [
+        "D01",
+        "D02",
+        "D05"
+      ],
+      "evidence": [
+        "V01"
+      ],
+      "question": "What makes a timestamp scientifically useful?",
+      "contribution": "Distinguish resolution, accuracy, uncertainty, synchronization quality and evidence; explain TimeAtom declaration.",
+      "gate": "Read exact GUM/VIM sections before quantitative method; do not promote 10^-18 encoding or default ±1 µs to measurement.",
+      "related": [
+        "A01",
+        "A05",
+        "A10"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/timestamp-uncertainty-in-robotics"
+    },
+    {
+      "id": "A04",
+      "slug": "robot-event-logging-and-replay",
+      "topic": "history",
+      "title": "Robot Event Logging and Replay: Evidence, Time and Reproducibility",
+      "primary_keyword": "robot event logging and replay",
+      "secondary_keywords": [
+        "rosbag2 replay",
+        "robot event history",
+        "robot replay reproducibility"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P05",
+        "P01",
+        "I09",
+        "I10",
+        "I13",
+        "I16",
+        "E05"
+      ],
+      "terms": [
+        "D03",
+        "D06",
+        "D10",
+        "D14"
+      ],
+      "evidence": [
+        "V04",
+        "V07"
+      ],
+      "question": "What must be recorded to interpret a replay?",
+      "contribution": "Separate recorded observations, receipt times, replay schedule, commitments and physical execution; contrast diagnostics with history.",
+      "gate": "Verify pinned rosbag2 version if demonstrating; only authorized sample logs; no deterministic equivalence claim or raw private logs.",
+      "related": [
+        "A02",
+        "A05",
+        "A08"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/robot-event-logging-and-replay"
+    },
+    {
+      "id": "A05",
+      "slug": "temporal-provenance-in-autonomous-systems",
+      "topic": "history",
+      "title": "Temporal Provenance in Autonomous Systems",
+      "primary_keyword": "temporal provenance",
+      "secondary_keywords": [
+        "timestamp provenance",
+        "trusted timestamping",
+        "bitemporal robot evidence"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P06",
+        "P07",
+        "P11",
+        "I09",
+        "I12",
+        "I13",
+        "I14"
+      ],
+      "terms": [
+        "D04",
+        "D05",
+        "D10",
+        "D14",
+        "D16"
+      ],
+      "evidence": [
+        "V04",
+        "V09"
+      ],
+      "question": "When can a time claim be trusted, and what exactly was verified?",
+      "contribution": "Historical assertion vs import measurement vs interpretation time; receipts and evidence availability; timestamping versus sensing.",
+      "gate": "Core-D and Chronograf/Physics owner review for normative claims; RFC/PROV full context; no certificate, erasure or deployed ledger claim.",
+      "related": [
+        "A03",
+        "A04",
+        "A06",
+        "A08"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/temporal-provenance-in-autonomous-systems"
+    },
+    {
+      "id": "A06",
+      "slug": "causal-ordering-in-multi-robot-systems",
+      "topic": "history",
+      "title": "Causal Ordering in Multi-Robot Systems",
+      "primary_keyword": "causal ordering in distributed systems",
+      "secondary_keywords": [
+        "Lamport clocks robotics",
+        "multi-robot event ordering",
+        "logical clocks vs physical clocks"
+      ],
+      "intent": "informational_technical",
+      "priority": "P1",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P08",
+        "P02",
+        "I02",
+        "I09",
+        "I14"
+      ],
+      "terms": [
+        "D04",
+        "D06",
+        "D15"
+      ],
+      "evidence": [
+        "V02",
+        "V04"
+      ],
+      "question": "How do distributed events relate when clocks cannot be reliably compared?",
+      "contribution": "Partial order versus chosen total order; synthetic two-agent message graph; local append and causal parents distinct.",
+      "gate": "Full Lamport paper review before formal derivation; validate example and explicitly identify concurrency; no tested swarm claim.",
+      "related": [
+        "A01",
+        "A05"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/causal-ordering-in-multi-robot-systems"
+    },
+    {
+      "id": "A07",
+      "slug": "temporal-reasoning-in-embodied-ai",
+      "topic": "intelligence",
+      "title": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+      "primary_keyword": "temporal reasoning in embodied AI",
+      "secondary_keywords": [
+        "robot temporal reasoning",
+        "asynchronous VLA inference",
+        "stale observations robotics"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P09",
+        "P13",
+        "I09",
+        "I15",
+        "I16",
+        "E04",
+        "E05"
+      ],
+      "terms": [
+        "D01",
+        "D12",
+        "D15"
+      ],
+      "evidence": [
+        "V05",
+        "V06",
+        "V07"
+      ],
+      "question": "How does an agent avoid reasoning from stale observations?",
+      "contribution": "Separate observation age, deadline, inference latency and action age; cite external RTC papers and scoped synthetic runtime.",
+      "gate": "Review full papers before performance comparison; 8h soak not model inference; no live IMU, autonomous motion or generalization claim.",
+      "related": [
+        "A02",
+        "A08",
+        "A09"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/temporal-reasoning-in-embodied-ai"
+    },
+    {
+      "id": "A08",
+      "slug": "robot-memory-vs-history",
+      "topic": "intelligence",
+      "title": "Robot Memory vs History: Evidence and Revisable Interpretation",
+      "primary_keyword": "robot memory vs history",
+      "secondary_keywords": [
+        "robot episodic memory",
+        "robot autobiographical memory",
+        "robot memory provenance"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P10",
+        "P11",
+        "P06",
+        "I10",
+        "I14",
+        "I15",
+        "I17"
+      ],
+      "terms": [
+        "D06",
+        "D10",
+        "D11",
+        "D12",
+        "D16"
+      ],
+      "evidence": [
+        "V04",
+        "V05",
+        "V09"
+      ],
+      "question": "Can an agent reinterpret an event without rewriting the record?",
+      "contribution": "Illustrative event plus two annotations, time axes and source links; distinguish evidence from memory and forgetting.",
+      "gate": "Full prior-art review, synthetic example labeled; privacy/retention owner review; no live memory or legal deletion claim.",
+      "related": [
+        "A04",
+        "A05",
+        "A07",
+        "A09"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/robot-memory-vs-history"
+    },
+    {
+      "id": "A09",
+      "slug": "robot-lifecycle-continuity",
+      "topic": "intelligence",
+      "title": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+      "primary_keyword": "robot lifecycle continuity",
+      "secondary_keywords": [
+        "persistent robot identity",
+        "robot reboot vs restore",
+        "embodied agent identity"
+      ],
+      "intent": "informational_technical",
+      "priority": "P1",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "P12",
+        "I11",
+        "I14",
+        "I17",
+        "E01",
+        "E06"
+      ],
+      "terms": [
+        "D10",
+        "D13",
+        "D14"
+      ],
+      "evidence": [
+        "V03",
+        "V07",
+        "V09"
+      ],
+      "question": "What would justify continuity across reboot, replacement or migration?",
+      "contribution": "Use Core-C candidate distinctions and a counterexample of unverified process recreation; relate scoped service rollback without inferring Life continuity.",
+      "gate": "Review identity/History owner; do not imply enrolled Life, verified custody, real migration/fork or cross-version recovery.",
+      "related": [
+        "A05",
+        "A08",
+        "A10"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/robot-lifecycle-continuity"
+    },
+    {
+      "id": "A10",
+      "slug": "robot-chronograf-architecture",
+      "topic": "time",
+      "title": "Robot Chronograf Architecture: From TimeAtom to Chronon",
+      "primary_keyword": "robot chronograf architecture",
+      "secondary_keywords": [
+        "Chronograf TimeAtom",
+        "Temporal Barcode",
+        "Chronon robot history"
+      ],
+      "intent": "informational_technical",
+      "priority": "P0",
+      "keyword_metrics": {
+        "status": "UNMEASURED",
+        "market": "US",
+        "language": "en",
+        "volume": null,
+        "difficulty": null
+      },
+      "sources": [
+        "I01",
+        "I02",
+        "I03",
+        "I04",
+        "I05",
+        "I06",
+        "I07",
+        "I08",
+        "I09",
+        "I10",
+        "I13",
+        "I18",
+        "I17"
+      ],
+      "terms": [
+        "D01",
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D06",
+        "D07",
+        "D08",
+        "D09",
+        "D14"
+      ],
+      "evidence": [
+        "V01",
+        "V02",
+        "V04",
+        "V08"
+      ],
+      "question": "Which layer owns time, state, history and interpretation?",
+      "contribution": "Anchor a reader in historical draft, formalization candidate and actual implementation inventory; compare RGC demo and real authority boundaries.",
+      "gate": "Chronograf/Physics owner review of naming, binary layout, license/patent and migration; manuals not yet reviewed; no runtime claim.",
+      "related": [
+        "A01",
+        "A03",
+        "A05",
+        "A08",
+        "A09"
+      ],
+      "publication_status": "RESEARCH_BRIEF_ONLY",
+      "canonical_path": "/articles/robot-chronograf-architecture"
+    }
+  ],
+  "open_gates": [
+    "Chronograf white paper and technical manuals (binary PDFs not reviewed; obtain accessible owner copy and reconcile versions/rights).",
+    "chronograf-runtime and chronograf-server repository metadata show empty; separate History repository not located; verify ownership with Core-D owners.",
+    "Review full texts for abstract-only prior art, current NTP updates, exact PTP edition and OS/ROS versions before final technical guidance.",
+    "Validate candidate terms with Chronograf, Physics, Core-C/D, History and COG owners. No normative promotion.",
+    "Review raw host evidence/publication permission before publishing quantitative case study; no private logs in public repo.",
+    "CMS authenticated QA/consumer activation, topic review, domain/alias protection, rights and indexing gates unchanged."
+  ]
+}

@@ -60,27 +60,27 @@ export default function Architecture(){
             </div>
 
             <div className="md:w-1/2 glass-panel rounded-xl p-8 font-mono text-xs text-slate-400 flex flex-col justify-center">
-                <div className="mb-4 text-slate-600">// Illustrative channel monitor</div>
+                <div className="mb-4 text-slate-600">// Declared channels — .rcg v0.2 draft</div>
                 <div className="space-y-2">
-                    <div className="flex justify-between border-b border-white/5 pb-1">
-                        <span>0x10 01 <span className="text-indigo-400">CHR_CORE</span></span>
-                        <span className="text-green-500">SYNC</span>
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-white/5 pb-1">
+                        <span>0x1101 <span className="text-indigo-400">CHR_CORE</span></span>
+                        <span className="text-slate-400">DECLARED</span>
                     </div>
-                    <div className="flex justify-between border-b border-white/5 pb-1">
-                        <span>0x31 05 <span className="text-purple-400">KAI_PREDICT</span></span>
-                        <span className="text-yellow-500">COMPUTING (+12ms)</span>
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-white/5 pb-1">
+                        <span>0x2201 <span className="text-purple-400">KAI_PREDICT</span></span>
+                        <span className="text-slate-400">DECLARED</span>
                     </div>
-                    <div className="flex justify-between border-b border-white/5 pb-1">
-                        <span>0xF0 00 <span className="text-cyan-400">PAN_TIME</span></span>
-                        <span className="text-slate-600">IDLE</span>
+                    <div className="flex flex-wrap justify-between gap-2 border-b border-white/5 pb-1">
+                        <span>0xF000 <span className="text-cyan-400">ESC_PAN_REQUEST</span></span>
+                        <span className="text-slate-400">DECLARED</span>
                     </div>
-                    <div className="flex justify-between pb-1 opacity-50">
-                        <span>0xFB 00 <span className="text-red-900">ESCHATON</span></span>
-                        <span>LOCKED</span>
+                    <div className="flex flex-wrap justify-between gap-2 pb-1 opacity-80">
+                        <span>0xF103 <span className="text-red-900">ESC_GRACE</span></span>
+                        <span>DECLARED</span>
                     </div>
                 </div>
                 <div className="mt-6 pt-4 border-t border-dashed border-white/10 text-center">
-                    Static historical illustration · no live runtime connection
+                    Source-based channel examples · no live runtime connection
                 </div>
             </div>
         </div>

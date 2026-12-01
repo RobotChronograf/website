@@ -1,0 +1,493 @@
+{
+  "schema_version": "chweb-intelligence-editorial-wave-v1",
+  "as_of": "2026-11-30",
+  "research_base": "c31d9306113a0576ebbac6b61b18ad44f7542904",
+  "time_wave_base": "fc1fbeea14894667e82b9e0d007f5b42e4a7f7e8",
+  "history_wave_base": "5ff48be493a37f9b6cec0edd65877a63c52ef8a6",
+  "topic": "intelligence",
+  "status": "DRAFTS_NOT_APPROVED_NOT_PUBLISHED",
+  "source_review": {
+    "P09": "Official proceedings abstract plus P27 relevant text; no reproduced benchmark.",
+    "P13": "Official abstract plus P28 author HTML sections and limits.",
+    "P10": "Publisher bibliographic record and abstract; relevant author manuscript sections and selected pages reviewed under P29.",
+    "P11": "Publisher abstract only; no database algorithms or full paper claim.",
+    "P06": "W3C PROV-DM concept and derivation context reviewed.",
+    "P12": "Official PROV-O text, introductory and revision context.",
+    "I09": "Pinned candidate reviewed in preceding waves.",
+    "I10": "Candidate memory contract reviewed in B.1.",
+    "I11": "Exact candidate README reread; no identity verification.",
+    "I13": "Pinned delta reviewed in History wave.",
+    "I14": "Pinned commit and query reviewed in History wave.",
+    "I15": "Exact COG/Core-D source reread; no real writer.",
+    "I16": "Pinned synthetic service design reviewed.",
+    "I17": "Pinned T06–T09 hypothesis entries reviewed.",
+    "I19": "Privacy/retention open from History wave.",
+    "E01": "Previously verified exact-head CI.",
+    "E04": "Previously verified exact-head isolation CI.",
+    "E05": "Public operator evidence report registered in B.1; raw bytes not reviewed here.",
+    "E06": "Public final acceptance report reviewed in B.1; same-artifact rollback, not life continuity."
+  },
+  "supplemental_sources": [
+    {
+      "id": "P27",
+      "title": "RTC paper, NeurIPS 2025 OpenReview PDF",
+      "url": "https://openreview.net/pdf/52bd567545c02ed14e02fa5f6f7556890201bcca.pdf",
+      "review": "PRIMARY_TEXT_REVIEWED_SECTIONS_SCREENSHOT_UNAVAILABLE",
+      "note": "Relevant introduction, preliminaries and scope reviewed as extracted text. Screenshot request failed. No figures copied or performance comparison."
+    },
+    {
+      "id": "P28",
+      "title": "REMAC author manuscript HTML",
+      "url": "https://arxiv.org/html/2601.20130",
+      "review": "PRIMARY_TEXT_REVIEWED_SECTIONS",
+      "note": "Sections 3–4 and Appendix G; delay-conditioned training, within-chunk mismatch and declared limitations."
+    },
+    {
+      "id": "P29",
+      "title": "ArmarX author manuscript, KIT, 31 March 2023",
+      "url": "https://h2t.iar.kit.edu/pdf/Peller2023.pdf",
+      "review": "PRIMARY_TEXT_AND_SELECTED_PAGE_IMAGES_REVIEWED",
+      "note": "Abstract, memory taxonomy and implementation sections 4.1–4.2; page images 0 and 22 inspected; not a full reproduction of experiments."
+    },
+    {
+      "id": "I21",
+      "title": "COG-M2.1B.3A session fencing candidate",
+      "url": "https://github.com/OpenRGD/rgd-cognition/blob/3e745b3c66698d55f0de0914ad6dfe314e90e4b3/docs/COG-M2-1B3A-SESSION-FENCING.md",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "3e745b3c66698d55f0de0914ad6dfe314e90e4b3",
+      "path": "docs/COG-M2-1B3A-SESSION-FENCING.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Fixture only; current pre/post checks, no restamping, terminal session closure; no actual authority, live transport or distributed linearizability."
+    },
+    {
+      "id": "I22",
+      "title": "Core-C embodiment association candidate",
+      "url": "https://github.com/OpenRGD/openrgd/blob/4286f632120d94d8f042737fcf5ce92e55adaeb4/contracts/identity/embodiment-association/v0.1.0/README.md",
+      "repository": "OpenRGD/openrgd",
+      "ref": "4286f632120d94d8f042737fcf5ce92e55adaeb4",
+      "path": "contracts/identity/embodiment-association/v0.1.0/README.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Exact source/binding/as-built reference-only sidecar; no issuer or positive identity."
+    },
+    {
+      "id": "I23",
+      "title": "EVOL D.3 mutation history",
+      "url": "https://github.com/OpenRGD/openrgd/blob/ad58afe7019ecfb02bc0a4dfd37b79805ad689a4/contracts/evolution/v0.2.0/MUTATION_HISTORY.md",
+      "repository": "OpenRGD/openrgd",
+      "ref": "ad58afe7019ecfb02bc0a4dfd37b79805ad689a4",
+      "path": "contracts/evolution/v0.2.0/MUTATION_HISTORY.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "ML-001 layers, declared mutation/correction, owner payload-only candidate; History blocked."
+    },
+    {
+      "id": "I24",
+      "title": "EVOL D.4 evidence and provenance",
+      "url": "https://github.com/OpenRGD/openrgd/blob/e1b2440d18f0d177df407b3f7198cf0d839ca5f9/contracts/evolution/v0.2.0/EVIDENCE_PROVENANCE.md",
+      "repository": "OpenRGD/openrgd",
+      "ref": "e1b2440d18f0d177df407b3f7198cf0d839ca5f9",
+      "path": "contracts/evolution/v0.2.0/EVIDENCE_PROVENANCE.md",
+      "review": "PINNED_SOURCE_REVIEWED",
+      "note": "Supplied exact bytes and selected metadata/owner validations; no physical applicability, accepted identity, time or writer authority."
+    },
+    {
+      "id": "E07",
+      "title": "COG M2.1B.3A fixture session fencing CI",
+      "url": "https://github.com/OpenRGD/rgd-cognition/actions/runs/46292987919",
+      "repository": "OpenRGD/rgd-cognition",
+      "ref": "3e745b3c66698d55f0de0914ad6dfe314e90e4b3",
+      "review": "EXACT_HEAD_SUCCESS_VERIFIED",
+      "note": "Workflow success read back; synthetic consumer lab only."
+    },
+    {
+      "id": "E08",
+      "title": "EVOL D.4 conformance CI",
+      "url": "https://github.com/OpenRGD/openrgd/actions/runs/46297285140",
+      "repository": "OpenRGD/openrgd",
+      "ref": "e1b2440d18f0d177df407b3f7198cf0d839ca5f9",
+      "review": "EXACT_HEAD_SUCCESS_VERIFIED",
+      "note": "Workflow success read back; no accepted provenance, physical mutation or History writer."
+    }
+  ],
+  "articles": [
+    {
+      "id": "A07",
+      "slug": "temporal-reasoning-in-embodied-ai",
+      "title": "Temporal Reasoning in Embodied AI: Delay, Attention and Context",
+      "seo_title": "Temporal Reasoning in Embodied AI: Latency and Context",
+      "description": "Understand observation age, asynchronous inference, action chunking and temporal validity, with a synthetic freshness example and OpenRGD Cognition's candidate boundaries.",
+      "source_ids": [
+        "P09",
+        "P27",
+        "P13",
+        "P28",
+        "I09",
+        "I15",
+        "I16",
+        "I21",
+        "E07",
+        "E04",
+        "E05"
+      ],
+      "definitions": [
+        "D01",
+        "D12",
+        "D15"
+      ],
+      "evidence": [
+        "V05",
+        "V06",
+        "V07"
+      ],
+      "related": [
+        "A02",
+        "A08",
+        "A09"
+      ],
+      "review_gate": "Review complete experimental methods and metrics before any performance comparison; no VLA benchmark, live sensing or physical timing claim. RTC screenshot unavailable; use no copied figure.",
+      "claims": [
+        {
+          "text": "Chunk prediction/execution distinction and overlapping inference",
+          "sources": [
+            "P09",
+            "P27"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "REMAC intra-chunk mismatch and bounded delay limitation",
+          "sources": [
+            "P13",
+            "P28"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "Qualified time and fixture-only COG admission/expiry; no physical verification",
+          "sources": [
+            "I09",
+            "I15",
+            "I16",
+            "I21",
+            "E07"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Synthetic N150 laboratory and OS CI distinct evidence",
+          "sources": [
+            "E04",
+            "E05"
+          ],
+          "status": "CI_AND_OPERATOR_REPORTED"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/temporal-reasoning-in-embodied-ai",
+      "file": "temporal-reasoning-in-embodied-ai.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A08",
+      "slug": "robot-memory-vs-history",
+      "title": "Robot Memory vs History: Evidence and Revisable Interpretation",
+      "seo_title": "Robot Memory vs History: Episodic Memory and Evidence",
+      "description": "Explore robot memory, episodic knowledge and revisable interpretation. Learn why OpenRGD proposes a separate Chronon history and traceable memory projections.",
+      "source_ids": [
+        "P10",
+        "P29",
+        "P06",
+        "P11",
+        "I09",
+        "I10",
+        "I14",
+        "I15",
+        "I17",
+        "I19",
+        "I23"
+      ],
+      "definitions": [
+        "D06",
+        "D10",
+        "D11",
+        "D12",
+        "D16"
+      ],
+      "evidence": [
+        "V04",
+        "V05",
+        "V09"
+      ],
+      "related": [
+        "A04",
+        "A05",
+        "A07",
+        "A09"
+      ],
+      "review_gate": "Review ArmarX evaluation before quantitative comparison; database paper abstract only. Memory/History/Vault governance and real evidence, retention and reindex tests required.",
+      "claims": [
+        {
+          "text": "ArmarX memory architecture and episodic data",
+          "sources": [
+            "P10",
+            "P29"
+          ],
+          "status": "EXTERNAL_RESEARCH_SCOPE"
+        },
+        {
+          "text": "Derived projection vs canonical historical record and ML-001 layer summary",
+          "sources": [
+            "I09",
+            "I10",
+            "I23"
+          ],
+          "status": "CANDIDATE_NOT_NORMATIVE"
+        },
+        {
+          "text": "Oneiric review remains synthetic and History is blocked",
+          "sources": [
+            "I15",
+            "I14"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Provenance, temporal distinction and retention limits",
+          "sources": [
+            "P06",
+            "P11",
+            "I14",
+            "I19",
+            "I17"
+          ],
+          "status": "EXTERNAL_CONCEPTS_AND_OPEN_GOVERNANCE"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/robot-memory-vs-history",
+      "file": "robot-memory-vs-history.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    },
+    {
+      "id": "A09",
+      "slug": "robot-lifecycle-continuity",
+      "title": "Robot Lifecycle Continuity: Life, Agent, Robot and Runtime Identity",
+      "seo_title": "Robot Lifecycle Continuity: Identity, Reboot and Restore",
+      "description": "Explore persistent robot identity, runtime sessions, reboot, restore, migration and embodiment changes with OpenRGD Core-C and Evolution's candidate architecture.",
+      "source_ids": [
+        "P12",
+        "I09",
+        "I11",
+        "I13",
+        "I14",
+        "I17",
+        "I22",
+        "I23",
+        "I24",
+        "E01",
+        "E06",
+        "E08"
+      ],
+      "definitions": [
+        "D10",
+        "D13",
+        "D14"
+      ],
+      "evidence": [
+        "V03",
+        "V07",
+        "V09"
+      ],
+      "related": [
+        "A05",
+        "A08",
+        "A10"
+      ],
+      "review_gate": "Core-C, external Identity/Life, Evolution, Chronograf and History owner review before stronger claims. No verified Life, physical applicability, lease/issuer service, or cross-version recovery.",
+      "claims": [
+        {
+          "text": "Seven record roles and receiver-side verification, restart and restore distinctions",
+          "sources": [
+            "I11",
+            "I14",
+            "E01"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Exact association and physical revision vs model/calibration change",
+          "sources": [
+            "I22",
+            "I23",
+            "I24",
+            "E08"
+          ],
+          "status": "CANDIDATE_CI_SCOPE"
+        },
+        {
+          "text": "Time/provenance references do not authenticate life or create history",
+          "sources": [
+            "P12",
+            "I09",
+            "I13",
+            "I14"
+          ],
+          "status": "EXTERNAL_CONCEPT_AND_CANDIDATE"
+        },
+        {
+          "text": "Same-artifact rollback is not life continuity; research hypothesis remains open",
+          "sources": [
+            "E06",
+            "I17"
+          ],
+          "status": "OPERATOR_REPORTED_AND_HYPOTHESIS"
+        }
+      ],
+      "language": "en",
+      "status": "DRAFT_REVIEW_REQUIRED",
+      "canonical_path": "/articles/robot-lifecycle-continuity",
+      "file": "robot-lifecycle-continuity.md",
+      "keyword_metrics": "UNMEASURED",
+      "published_at": null,
+      "author": null
+    }
+  ],
+  "fixtures": {
+    "A07": {
+      "clock_domain": "synthetic-compatible-ms",
+      "capture_estimate_ms": 1000,
+      "hard_error_bound_ms": 5,
+      "earliest_capture_ms": 995,
+      "receipt_ms": 1030,
+      "inference_start_ms": 1040,
+      "result_ready_ms": 1120,
+      "first_check_ms": 1150,
+      "later_use_ms": 1190,
+      "max_age_ms": 180,
+      "work_deadline_ms": 1210,
+      "exclusive_expiry_ms": 1175,
+      "inference_duration_ms": 80,
+      "first_result_age_ms": 30,
+      "later_result_age_ms": 70,
+      "first_upper_observation_age_ms": 155,
+      "later_upper_observation_age_ms": 195
+    },
+    "A08": {
+      "source": {
+        "id": "source-e1",
+        "bytes": "fixture: camera classification label=marker; physical status=unverified",
+        "classification": "SYNTHETIC_UNVERIFIED"
+      },
+      "annotations": [
+        {
+          "id": "assessment-v1",
+          "subject": "marker",
+          "source_id": "source-e1",
+          "assessment": "marker candidate",
+          "status": "PROVISIONAL",
+          "supersedes": null
+        },
+        {
+          "id": "assessment-v2",
+          "subject": "marker",
+          "source_id": "source-e1",
+          "assessment": "insufficient evidence",
+          "status": "UNRESOLVED",
+          "supersedes": "assessment-v1"
+        }
+      ],
+      "expected_current": "assessment-v2",
+      "unavailable_result": "EVIDENCE_UNAVAILABLE"
+    },
+    "A09": {
+      "current": {
+        "life": "life-demo",
+        "robot": "robot-demo",
+        "binding": "binding-v2",
+        "activation": 2,
+        "runtime": "runtime-new",
+        "boot": "boot-new",
+        "fence": 7,
+        "watermark": 42,
+        "source_root": "root-demo",
+        "as_built": "body-v2"
+      },
+      "cases": [
+        {
+          "id": "matching_reboot",
+          "kind": "REBOOT",
+          "patch": {},
+          "verified_fixture": true,
+          "authority_available_fixture": true,
+          "expected": "ELIGIBLE_FOR_FURTHER_REVIEW"
+        },
+        {
+          "id": "copied_life",
+          "kind": "REBOOT",
+          "patch": {
+            "runtime": "runtime-clone"
+          },
+          "verified_fixture": false,
+          "authority_available_fixture": true,
+          "expected": "HOLD"
+        },
+        {
+          "id": "old_fence",
+          "kind": "REBOOT",
+          "patch": {
+            "fence": 6
+          },
+          "verified_fixture": true,
+          "authority_available_fixture": true,
+          "expected": "HOLD"
+        },
+        {
+          "id": "old_checkpoint",
+          "kind": "RESTORE",
+          "patch": {
+            "watermark": 37
+          },
+          "verified_fixture": true,
+          "authority_available_fixture": true,
+          "expected": "HOLD"
+        },
+        {
+          "id": "unassociated_body",
+          "kind": "REBOOT",
+          "patch": {
+            "as_built": "body-v3"
+          },
+          "verified_fixture": true,
+          "authority_available_fixture": true,
+          "expected": "HOLD"
+        },
+        {
+          "id": "same_life_fork",
+          "kind": "FORK",
+          "patch": {},
+          "verified_fixture": true,
+          "authority_available_fixture": true,
+          "expected": "HOLD"
+        },
+        {
+          "id": "missing_authority",
+          "kind": "REBOOT",
+          "patch": {},
+          "verified_fixture": true,
+          "authority_available_fixture": false,
+          "expected": "HOLD"
+        }
+      ]
+    }
+  },
+  "gates": [
+    "Independent scientific and editorial review, full-source/rights review for expanded claims, actual owner acceptance of candidate boundaries.",
+    "No CMS writes, public routes, publication dates or authorship until approval.",
+    "No index unlock, domain cutover or paid keyword metrics."
+  ]
+}

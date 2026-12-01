@@ -1,0 +1,8 @@
+{
+  "repository": "italiarobotica/italiarobotica",
+  "commit": "206b22740395b1efd337784b0874d609d7839cf9",
+  "path": "lib/editorial/delivery-gateway.mjs",
+  "git_blob_sha1": "a3b6dea6a5011f6d1953e1422746e67b7e9ad35f",
+  "distribution": "TEST_ONLY_EXACT_OWNER_SOURCE",
+  "note": "Never imported by application runtime; integration tests use loopback HTTP and synthetic backend. Repin when owner changes."
+}
